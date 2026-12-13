@@ -70,7 +70,6 @@
       letter-spacing: 0.06em;
     }
 
-    /* NAV TABS: Prima Contafrecce, Ultimo Allenamento a destra */
     .nav-tabs {
       display: flex;
       background: #0f172a;
@@ -127,15 +126,15 @@
       margin-bottom: 16px;
     }
 
-    /* GRANDE PULSANTE AGGIUNGI FRECCIA */
+    /* PULSANTI CONTROLLO VOLEE */
     .big-add-btn {
       width: 100%;
       background: linear-gradient(135deg, #10b981, #059669);
       color: #064e3b;
       border: none;
-      padding: 22px;
+      padding: 20px;
       border-radius: 16px;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -143,7 +142,7 @@
       justify-content: center;
       gap: 10px;
       box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       transition: transform 0.1s ease;
     }
 
@@ -151,7 +150,51 @@
       transform: scale(0.97);
     }
 
-    /* CARD ULTIMA FRECCIA INSERITA (GRANDE) */
+    .volee-control-btn {
+      width: 100%;
+      border: none;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      transition: transform 0.1s ease;
+    }
+
+    .volee-control-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-close-volee {
+      background: #f59e0b;
+      color: #451a03;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-next-volee {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+    }
+
+    .volee-status-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
     .latest-arrow-box {
       background: #0f172a;
       border: 2px solid var(--accent);
@@ -257,7 +300,6 @@
       border-color: var(--accent);
     }
 
-    /* Stili generali */
     .tiro-header-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -439,10 +481,6 @@
       gap: 6px;
     }
 
-    .backup-json-btn:active {
-      background: #475569;
-    }
-
     .history-section {
       margin-top: 28px;
       border-top: 1px solid var(--card-border);
@@ -471,7 +509,32 @@
       font-size: 0.82rem;
     }
 
-    /* Statistiche */
+    /* STATISTICHE & RANKING */
+    .ranking-card {
+      background: #0f172a;
+      border: 2px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .ranking-score {
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .ranking-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
     .chart-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -493,7 +556,7 @@
     .chart-subtitle {
       font-size: 0.75rem;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .pie-layout {
@@ -567,22 +630,39 @@
       display: inline-block;
     }
 
+    .volee-stat-row {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    .volee-stat-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #38bdf8;
+    }
+
     .bar-row {
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .bar-label-line {
       display: flex;
       justify-content: space-between;
-      font-size: 0.78rem;
-      margin-bottom: 4px;
+      font-size: 0.74rem;
+      margin-bottom: 3px;
       font-weight: 600;
     }
 
     .bar-track {
       width: 100%;
-      height: 10px;
-      background: #0f172a;
+      height: 8px;
+      background: #1e293b;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -602,7 +682,7 @@
       border: 1px solid #1e293b;
     }
 
-    /* Stili Workout & Timer */
+    /* Workout & Timer */
     .warmup-banner {
       background: rgba(245, 158, 11, 0.1);
       border: 1px solid rgba(245, 158, 11, 0.35);
@@ -633,7 +713,6 @@
       font-weight: 700;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .day-btn.active {
@@ -867,7 +946,6 @@
     <p>Contafrecce &amp; Preparazione Polso-Sicuro</p>
   </header>
 
-  <!-- TAB NAVIGATION: Prima Contafrecce, Ultimo Allenamento a destra -->
   <div class="nav-tabs">
     <button class="nav-tab active" id="tab-tiro" onclick="switchMainTab('tiro')">
       🎯 Contafrecce
@@ -882,7 +960,7 @@
 
   <div class="container">
 
-    <!-- SCHEDA 1: CONTAFRECCE & DATI ARCO (Apertura Principale) -->
+    <!-- SCHEDA 1: CONTAFRECCE -->
     <div id="view-tiro" class="section-view active">
       <div class="tiro-header-card">
         <div class="field-row">
@@ -922,16 +1000,30 @@
         </div>
       </div>
 
-      <!-- GRANDE PULSANTE AGGIUNGI FRECCIA -->
-      <button class="big-add-btn" onclick="addNewArrow()">
+      <!-- STATO VOLÉE CORRENTE -->
+      <div class="volee-status-pill" id="volee-status-bar">
+        <span id="volee-status-text">🏹 Volée #1 in corso (0 / 3 frecce)</span>
+        <span id="volee-status-badge" style="color:var(--accent);">APERTA</span>
+      </div>
+
+      <!-- PULSANTI COMPARTIMENTATI PER VOLÉE -->
+      <button class="big-add-btn" id="btn-add-arrow" onclick="addNewArrow()">
         ➕ AGGIUNGI FRECCIA
       </button>
 
-      <!-- CARD INSERIMENTO RAPIDO ULTIMA FRECCIA -->
+      <button class="volee-control-btn btn-close-volee" id="btn-close-volee" style="display:none;" onclick="closeCurrentVolee()">
+        🔒 Chiudi Volée
+      </button>
+
+      <button class="volee-control-btn btn-next-volee" id="btn-next-volee" style="display:none;" onclick="startNextVolee()">
+        ➡️ Prossima Volée
+      </button>
+
+      <!-- CARD INSERIMENTO RAPIDO FRECCIA CORRENTE -->
       <div class="latest-arrow-box" id="latest-input-card" style="display:none;">
         <div class="latest-title">
-          <span>Ultima Freccia Registrata (#<span id="latest-idx">0</span>)</span>
-          <span style="color:var(--text-muted)">Tocca per modificare</span>
+          <span id="latest-card-heading">Freccia #1</span>
+          <span style="color:var(--text-muted)">Tocca per impostare</span>
         </div>
         <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">Punteggio:</div>
         <div class="score-big-grid" id="latest-score-grid"></div>
@@ -985,7 +1077,6 @@
           </button>
         </div>
 
-        <!-- BACKUP E RIPRISTINO JSON DA TELEFONO -->
         <div class="btn-row-2">
           <button class="backup-json-btn" onclick="exportJSONBackup()">
             ⬇️ Backup JSON
@@ -1012,8 +1103,9 @@
 
     <!-- SCHEDA 2: STATISTICHE & GRAFICI -->
     <div id="view-stats" class="section-view">
+      <!-- 1. Media Generale Storico -->
       <div class="tiro-header-card">
-        <div class="chart-title" style="margin-bottom:10px;">🏆 Riepilogo Globale Storico</div>
+        <div class="chart-title" style="margin-bottom:10px;">🏆 Media Generale (Tutto lo Storico)</div>
         <div class="score-summary" style="margin-bottom:0;">
           <div class="summary-item">
             <div class="num" id="global-sessions">0</div>
@@ -1034,26 +1126,49 @@
         </div>
       </div>
 
+      <!-- 2. Indicatore Ranking Minimo 60 Frecce (Target 380) -->
+      <div class="ranking-card" id="ranking-card">
+        <div class="chart-title" style="justify-content:center;">🎯 Proiezione Ranking 60 Frecce (Target 380 pt)</div>
+        <div class="chart-subtitle" style="margin-bottom:4px;">Proporzione diretta dei punti fatti per arrivare a 60 frecce</div>
+        <div class="ranking-score" id="ranking-projected">0 pt</div>
+        <div style="font-size:0.8rem; color:var(--text-muted);" id="ranking-detail">Inserisci frecce nella sessione attuale</div>
+        <div class="ranking-badge" id="ranking-badge" style="background:#334155;color:#cbd5e1;">IN ATTESA</div>
+      </div>
+
+      <!-- 3. Grafico a Torta: Sessione Attuale -->
       <div class="chart-card">
-        <div class="chart-title">🎨 Distribuzione Punteggi (Colori Bersaglio)</div>
-        <div class="chart-subtitle">Calcolato su tutte le frecce registrate nello storico (+ sessione attiva)</div>
+        <div class="chart-title">🎨 Colori Bersaglio (Sessione Attuale)</div>
+        <div class="chart-subtitle">Distribuzione delle frecce tirate in questa sessione</div>
         <div id="pie-colors-container" class="pie-layout"></div>
       </div>
 
+      <!-- 4. Media per Volée + Linea Media Totale Sessione -->
       <div class="chart-card">
-        <div class="chart-title">🧭 Analisi Deviazioni e Rosata Storica</div>
-        <div class="chart-subtitle">Dove tendono ad andare le tue frecce in percentuale</div>
-        <div id="bars-direction-container"></div>
+        <div class="chart-title">📈 Media per Volée &amp; Media Totale Sessione</div>
+        <div class="chart-subtitle">Linea blu: media di ogni volée • Linea verde tratteggiata: media totale della sessione</div>
+        <div id="volee-avg-chart-container" class="svg-chart-wrap"></div>
       </div>
 
+      <!-- 5. Accuratezza e Precisione per Volée (Sessione Attuale) -->
       <div class="chart-card">
-        <div class="chart-title">📈 Andamento Media Punti nel Tempo</div>
-        <div class="chart-subtitle">Evoluzione della media per freccia nelle sessioni salvate</div>
+        <div class="chart-title">🔬 Accuratezza &amp; Precisione per Volée</div>
+        <div class="chart-subtitle">
+          <strong>Accuratezza:</strong> quanto i colpi della volée sono vicini tra loro (raggruppamento) •
+          <strong>Precisione:</strong> quanto sei vicino al centro (punteggio + direzione)
+        </div>
+        <div id="volee-acc-prec-chart" class="svg-chart-wrap" style="margin-bottom:12px;"></div>
+        <div id="volee-stats-list"></div>
+      </div>
+
+      <!-- 6. Trend Storico -->
+      <div class="chart-card">
+        <div class="chart-title">📚 Andamento Media Storico Sessioni</div>
+        <div class="chart-subtitle">Confronto tra le sessioni salvate nello storico</div>
         <div id="trend-chart-container" class="svg-chart-wrap"></div>
       </div>
     </div>
 
-    <!-- SCHEDA 3: ALLENAMENTO (Ultimo a destra) -->
+    <!-- SCHEDA 3: ALLENAMENTO -->
     <div id="view-workout" class="section-view">
       <div class="warmup-banner">
         <strong>🔥 Pre-Attivazione (3 min):</strong> Prima di iniziare esegui 15 circonduzioni lente delle spalle all'indietro e 10 aperture scapolari a braccia tese senza peso.
@@ -1374,15 +1489,41 @@
       ringCircle.style.strokeDashoffset = offset;
     }
 
-    // --- CONTAFRECCE E TELEMETRIA ---
+    // --- CONTAFRECCE CON COMPARTIMENTAZIONE VOLÉE ---
     let arrows = [];
     let sessionsHistory = [];
+    let currentVoleeNum = 1;
+    let isVoleeClosed = false;
 
     function scoreToNumeric(val) {
       if (val === 'X' || val === '10') return 10;
       if (val === 'M' || val === '0') return 0;
       const n = parseInt(val, 10);
       return isNaN(n) ? 0 : n;
+    }
+
+    function getVoleeSize() {
+      return parseInt(document.getElementById('volee-size').value, 10) || 3;
+    }
+
+    function normalizeArrowsVolee() {
+      const vSize = getVoleeSize();
+      arrows.forEach((a, idx) => {
+        if (!a.volee || isNaN(a.volee)) {
+          a.volee = Math.floor(idx / vSize) + 1;
+        }
+      });
+      if (arrows.length > 0) {
+        const maxV = Math.max(...arrows.map(a => a.volee));
+        if (currentVoleeNum < maxV) currentVoleeNum = maxV;
+      } else {
+        currentVoleeNum = 1;
+        isVoleeClosed = false;
+      }
+    }
+
+    function getArrowsInCurrentVolee() {
+      return arrows.filter(a => a.volee === currentVoleeNum);
     }
 
     function initShootingDate() {
@@ -1394,7 +1535,6 @@
       document.getElementById('shoot-notes').value = savedNotes || '';
       if (savedVoleeSize) document.getElementById('volee-size').value = savedVoleeSize;
 
-      // Carica Dati Arco
       document.getElementById('bow-brace').value = localStorage.getItem('archery_bow_brace') || '';
       document.getElementById('bow-pounds').value = localStorage.getItem('archery_bow_pounds') || '';
       document.getElementById('bow-draw').value = localStorage.getItem('archery_bow_draw') || '';
@@ -1408,6 +1548,10 @@
         sessionsHistory = JSON.parse(localStorage.getItem('archery_history') || '[]');
       } catch(e) { sessionsHistory = []; }
 
+      currentVoleeNum = parseInt(localStorage.getItem('archery_current_volee') || '1', 10) || 1;
+      isVoleeClosed = localStorage.getItem('archery_volee_closed') === 'true';
+
+      normalizeArrowsVolee();
       renderArrows();
       renderHistory();
     }
@@ -1417,6 +1561,8 @@
       localStorage.setItem('archery_shoot_notes', document.getElementById('shoot-notes').value);
       localStorage.setItem('archery_volee_size', document.getElementById('volee-size').value);
       localStorage.setItem('archery_arrows', JSON.stringify(arrows));
+      localStorage.setItem('archery_current_volee', String(currentVoleeNum));
+      localStorage.setItem('archery_volee_closed', String(isVoleeClosed));
       updateStats();
     }
 
@@ -1427,30 +1573,59 @@
       localStorage.setItem('archery_bow_patella', document.getElementById('bow-patella').value);
     }
 
-    function addNewArrow() {
-      arrows.push({ score: "10", direction: "C" });
+    function addNewArrow(initialScore = "10") {
+      if (isVoleeClosed) return;
+      arrows.push({ score: initialScore, direction: "C", volee: currentVoleeNum });
       saveShootingData();
       renderArrows();
       const card = document.getElementById('latest-input-card');
       if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
+    function closeCurrentVolee() {
+      if (getArrowsInCurrentVolee().length === 0) {
+        alert("Inserisci almeno una freccia prima di chiudere la volée.");
+        return;
+      }
+      isVoleeClosed = true;
+      saveShootingData();
+      renderArrows();
+    }
+
+    function startNextVolee() {
+      currentVoleeNum++;
+      isVoleeClosed = false;
+      saveShootingData();
+      renderArrows();
+    }
+
     function deleteArrow(index) {
       arrows.splice(index, 1);
+      normalizeArrowsVolee();
       saveShootingData();
       renderArrows();
     }
 
     function setLatestDir(dir) {
-      if (arrows.length === 0) addNewArrow();
-      arrows[arrows.length - 1].direction = dir;
+      if (isVoleeClosed) return;
+      const inCurrent = getArrowsInCurrentVolee();
+      if (inCurrent.length === 0) {
+        arrows.push({ score: "10", direction: dir, volee: currentVoleeNum });
+      } else {
+        inCurrent[inCurrent.length - 1].direction = dir;
+      }
       saveShootingData();
       renderArrows();
     }
 
     function setLatestScore(val) {
-      if (arrows.length === 0) addNewArrow();
-      arrows[arrows.length - 1].score = val;
+      if (isVoleeClosed) return;
+      const inCurrent = getArrowsInCurrentVolee();
+      if (inCurrent.length === 0) {
+        arrows.push({ score: val, direction: "C", volee: currentVoleeNum });
+      } else {
+        inCurrent[inCurrent.length - 1].score = val;
+      }
       saveShootingData();
       renderArrows();
     }
@@ -1464,52 +1639,92 @@
     }
 
     function renderArrows() {
+      normalizeArrowsVolee();
       const container = document.getElementById('arrows-container');
       container.innerHTML = '';
-      const vSize = parseInt(document.getElementById('volee-size').value, 10) || 3;
+      const vSize = getVoleeSize();
       const scoresList = ["X", "10", "9", "8", "7", "6", "5", "4", "3", "2", "1", "M"];
 
-      if (arrows.length > 0) {
-        const last = arrows[arrows.length - 1];
-        document.getElementById('latest-idx').innerText = arrows.length;
+      const currentVoleeArrows = getArrowsInCurrentVolee();
+      const countInVolee = currentVoleeArrows.length;
 
-        const scoreGridEl = document.getElementById('latest-score-grid');
-        scoreGridEl.innerHTML = scoresList.map(s => `
-          <button class="score-pill-btn ${last.score === s ? 'active' : ''}" onclick="setLatestScore('${s}')">${s === 'M' ? '0' : s}</button>
-        `).join('');
+      const statusText = document.getElementById('volee-status-text');
+      const statusBadge = document.getElementById('volee-status-badge');
+      const btnAdd = document.getElementById('btn-add-arrow');
+      const btnClose = document.getElementById('btn-close-volee');
+      const btnNext = document.getElementById('btn-next-volee');
+      const latestCard = document.getElementById('latest-input-card');
 
-        const padBtns = document.querySelectorAll('#latest-pad-grid .pad-btn');
-        padBtns.forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.dir === (last.direction || 'C'));
-        });
-        document.getElementById('latest-input-card').style.display = 'block';
+      if (isVoleeClosed) {
+        statusText.innerText = `🔒 Volée #${currentVoleeNum} completata (${countInVolee} frecce)`;
+        statusBadge.innerText = 'CHIUSA';
+        statusBadge.style.color = '#f59e0b';
+        btnAdd.style.display = 'none';
+        btnClose.style.display = 'none';
+        btnNext.style.display = 'flex';
+        latestCard.style.display = 'none';
       } else {
-        document.getElementById('latest-input-card').style.display = 'none';
+        statusText.innerText = `🏹 Volée #${currentVoleeNum} in corso (${countInVolee} / ${vSize} frecce)`;
+        statusBadge.innerText = countInVolee >= vSize ? 'PRONTA DA CHIUDERE' : 'APERTA';
+        statusBadge.style.color = countInVolee >= vSize ? '#f59e0b' : '#10b981';
+
+        btnNext.style.display = 'none';
+        btnAdd.style.display = countInVolee >= vSize ? 'none' : 'flex';
+        btnClose.style.display = countInVolee > 0 ? 'flex' : 'none';
+
+        latestCard.style.display = 'block';
+        const scoreGridEl = document.getElementById('latest-score-grid');
+        const padBtns = document.querySelectorAll('#latest-pad-grid .pad-btn');
+
+        if (countInVolee === 0) {
+          document.getElementById('latest-card-heading').innerText = `Volée #${currentVoleeNum} — Nuova 1ª Freccia`;
+          scoreGridEl.innerHTML = scoresList.map(s => `
+            <button class="score-pill-btn" onclick="setLatestScore('${s}')">${s === 'M' ? '0' : s}</button>
+          `).join('');
+          padBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.dir === 'C'));
+        } else {
+          const last = currentVoleeArrows[countInVolee - 1];
+          document.getElementById('latest-card-heading').innerText = `Volée #${currentVoleeNum} — Freccia #${countInVolee} di ${vSize}`;
+          scoreGridEl.innerHTML = scoresList.map(s => `
+            <button class="score-pill-btn ${last.score === s ? 'active' : ''}" onclick="setLatestScore('${s}')">${s === 'M' ? '0' : s}</button>
+          `).join('');
+          padBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.dir === (last.direction || 'C')));
+        }
       }
 
-      arrows.forEach((arr, idx) => {
-        if (idx % vSize === 0) {
-          const vNum = Math.floor(idx / vSize) + 1;
-          let vSum = 0;
-          for (let k = idx; k < Math.min(idx + vSize, arrows.length); k++) {
-            vSum += scoreToNumeric(arrows[k].score);
-          }
-          const div = document.createElement('div');
-          div.className = 'volee-divider';
-          div.innerHTML = `<span>Volée ${vNum}</span><span>Parziale: ${vSum} pt</span>`;
-          container.appendChild(div);
-        }
+      const grouped = groupArrowsByVolee(arrows);
+      grouped.forEach(group => {
+        const vSum = group.arrows.reduce((acc, item) => acc + scoreToNumeric(item.arrow.score), 0);
+        const div = document.createElement('div');
+        div.className = 'volee-divider';
+        div.innerHTML = `<span>Volée #${group.volee} (${group.arrows.length} frecce)</span><span>Parziale: ${vSum} pt</span>`;
+        container.appendChild(div);
 
-        const item = document.createElement('div');
-        item.className = 'arrow-mini-row';
-        item.innerHTML = `
-          <span><b>#${idx + 1}</b> • Punti: <b style="color:var(--accent)">${arr.score}</b> (${dirToTextShort(arr.direction)})</span>
-          <button class="del-arrow-btn" onclick="deleteArrow(${idx})" title="Elimina freccia">✕</button>
-        `;
-        container.appendChild(item);
+        group.arrows.forEach((item, localIdx) => {
+          const row = document.createElement('div');
+          row.className = 'arrow-mini-row';
+          row.innerHTML = `
+            <span><b>#${localIdx + 1}</b> • Punti: <b style="color:var(--accent)">${item.arrow.score}</b> (${dirToTextShort(item.arrow.direction)})</span>
+            <button class="del-arrow-btn" onclick="deleteArrow(${item.globalIndex})" title="Elimina freccia">✕</button>
+          `;
+          container.appendChild(row);
+        });
       });
 
       updateStats();
+    }
+
+    function groupArrowsByVolee(arrList) {
+      const vSize = getVoleeSize();
+      const map = new Map();
+      arrList.forEach((a, idx) => {
+        const v = a.volee || (Math.floor(idx / vSize) + 1);
+        if (!map.has(v)) map.set(v, []);
+        map.get(v).push({ arrow: a, globalIndex: idx });
+      });
+      return Array.from(map.entries())
+        .sort((a, b) => a[0] - b[0])
+        .map(([volee, list]) => ({ volee, arrows: list }));
     }
 
     function updateStats() {
@@ -1567,6 +1782,8 @@
 
       localStorage.setItem('archery_history', JSON.stringify(sessionsHistory));
       arrows = [];
+      currentVoleeNum = 1;
+      isVoleeClosed = false;
       saveShootingData();
       renderArrows();
       renderHistory();
@@ -1609,12 +1826,14 @@
     function resetCurrentSession() {
       if (confirm('Svuotare il tabellone della sessione corrente?')) {
         arrows = [];
+        currentVoleeNum = 1;
+        isVoleeClosed = false;
         saveShootingData();
         renderArrows();
       }
     }
 
-    // --- BACKUP & RIPRISTINO JSON (COMPLETO E SICURO SU TELEFONO) ---
+    // --- BACKUP & RIPRISTINO JSON ---
     function exportJSONBackup() {
       const payload = {
         app: "ArcheryPro",
@@ -1670,16 +1889,13 @@
             return;
           }
 
-          validKeys.forEach(k => {
-            localStorage.setItem(k, dataObj[k]);
-          });
-
+          validKeys.forEach(k => localStorage.setItem(k, dataObj[k]));
           initShootingDate();
           renderWorkout(currentDay);
           renderGlobalStats();
           alert("Backup JSON ripristinato con successo!");
         } catch (err) {
-          alert("Errore durante la lettura del file JSON. Controlla che il file non sia danneggiato.");
+          alert("Errore durante la lettura del file JSON.");
         } finally {
           event.target.value = "";
         }
@@ -1687,61 +1903,149 @@
       reader.readAsText(file);
     }
 
-    // --- GRAFICI STATISTICHE ---
+    // --- CALCOLO ACCURATEZZA & PRECISIONE PER VOLÉE ---
+    function computeVoleeMetrics(voleeArrows) {
+      const n = voleeArrows.length;
+      if (n === 0) return { avg: 0, accuracy: 0, precision: 0, sum: 0 };
+
+      const vals = voleeArrows.map(a => scoreToNumeric(a.score));
+      const sum = vals.reduce((acc, v) => acc + v, 0);
+      const avg = sum / n;
+
+      // PRECISIONE (quanto mi discosto dal centro in modo pesato)
+      let precSum = 0;
+      voleeArrows.forEach(a => {
+        const base = a.score === 'X' ? 10 : scoreToNumeric(a.score);
+        const dirFactor = (a.direction === 'C' || !a.direction) ? 1.0 : 0.82;
+        const xBonus = a.score === 'X' ? 1.0 : 0.96;
+        precSum += (base / 10) * dirFactor * xBonus;
+      });
+      const precision = Math.round(Math.min(100, (precSum / n) * 100));
+
+      // ACCURATEZZA (quanto i risultati sono vicini tra loro - raggruppamento)
+      let accuracy = 100;
+      if (n > 1) {
+        const variance = vals.reduce((acc, v) => acc + Math.pow(v - avg, 2), 0) / n;
+        const stdDev = Math.sqrt(variance);
+        const scoreTightness = Math.max(0, 1 - (stdDev / 4.5));
+
+        const dirFreq = {};
+        voleeArrows.forEach(a => {
+          const d = a.direction || 'C';
+          dirFreq[d] = (dirFreq[d] || 0) + 1;
+        });
+        const maxSameDir = Math.max(...Object.values(dirFreq));
+        const dirTightness = maxSameDir / n;
+
+        accuracy = Math.round((scoreTightness * 0.7 + dirTightness * 0.3) * 100);
+      }
+
+      return { avg, accuracy, precision, sum };
+    }
+
+    // --- RENDER STATISTICHE ---
     function renderGlobalStats() {
-      let allArrows = [];
-      sessionsHistory.forEach(sess => { if (Array.isArray(sess.arrows)) allArrows = allArrows.concat(sess.arrows); });
-      if (arrows.length > 0) allArrows = allArrows.concat(arrows);
+      // 1. MEDIA GENERALE DI TUTTO LO STORICO (+ sessione attiva)
+      let allHistoryArrows = [];
+      sessionsHistory.forEach(sess => {
+        if (Array.isArray(sess.arrows)) allHistoryArrows = allHistoryArrows.concat(sess.arrows);
+      });
+      if (arrows.length > 0) allHistoryArrows = allHistoryArrows.concat(arrows);
 
       const totalSessions = sessionsHistory.length + (arrows.length > 0 ? 1 : 0);
-      const totalScored = allArrows.length;
-      let sumPoints = 0;
-      let golds10X = 0;
-
-      const colorBands = {
-        gold: { label: "Oro (X, 10, 9)", count: 0, color: "#facc15" },
-        red: { label: "Rosso (8, 7)", count: 0, color: "#ef4444" },
-        blue: { label: "Blu (6, 5)", count: 0, color: "#3b82f6" },
-        black: { label: "Nero (4, 3)", count: 0, color: "#64748b" },
-        white: { label: "Bianco (2, 1)", count: 0, color: "#e2e8f0" },
-        miss: { label: "Miss (0 / M)", count: 0, color: "#ef444444" }
-      };
-
-      const dirCounts = { C: 0, U: 0, D: 0, L: 0, R: 0 };
-
-      allArrows.forEach(a => {
-        const val = scoreToNumeric(a.score);
-        sumPoints += val;
-        if (a.score === 'X' || a.score === '10') golds10X++;
-
-        if (val >= 9) colorBands.gold.count++;
-        else if (val >= 7) colorBands.red.count++;
-        else if (val >= 5) colorBands.blue.count++;
-        else if (val >= 3) colorBands.black.count++;
-        else if (val >= 1) colorBands.white.count++;
-        else colorBands.miss.count++;
-
-        if (dirCounts[a.direction] !== undefined) dirCounts[a.direction]++;
+      const totalGlobalArrows = allHistoryArrows.length;
+      let globalSum = 0;
+      let globalGolds = 0;
+      allHistoryArrows.forEach(a => {
+        globalSum += scoreToNumeric(a.score);
+        if (a.score === 'X' || a.score === '10') globalGolds++;
       });
 
-      const globalAvg = totalScored > 0 ? (sumPoints / totalScored).toFixed(2) : "0.00";
-
       document.getElementById('global-sessions').innerText = totalSessions;
-      document.getElementById('global-arrows').innerText = totalScored;
-      document.getElementById('global-avg').innerText = globalAvg;
-      document.getElementById('global-golds').innerText = golds10X;
+      document.getElementById('global-arrows').innerText = totalGlobalArrows;
+      document.getElementById('global-avg').innerText = totalGlobalArrows > 0 ? (globalSum / totalGlobalArrows).toFixed(2) : "0.00";
+      document.getElementById('global-golds').innerText = globalGolds;
 
-      const pieContainer = document.getElementById('pie-colors-container');
-      if (totalScored === 0) {
-        pieContainer.innerHTML = `<div style="color:var(--text-muted);font-size:0.84rem;padding:12px 0;">Nessun dato freccia.</div>`;
+      // 2. PROIEZIONE RANKING 60 FRECCE (PROPORZIONE DIRETTA SENZA MEDIE: Punti * (60 / Frecce))
+      const sessArrowsCount = arrows.length;
+      const sessScore = arrows.reduce((acc, a) => acc + scoreToNumeric(a.score), 0);
+      const sessAvg = sessArrowsCount > 0 ? (sessScore / sessArrowsCount) : 0;
+
+      const rankCard = document.getElementById('ranking-card');
+      const rankScoreEl = document.getElementById('ranking-projected');
+      const rankDetailEl = document.getElementById('ranking-detail');
+      const rankBadgeEl = document.getElementById('ranking-badge');
+
+      if (sessArrowsCount === 0) {
+        rankCard.style.borderColor = '#334155';
+        rankScoreEl.style.color = '#94a3b8';
+        rankScoreEl.innerText = '0 pt';
+        rankDetailEl.innerText = 'Inserisci frecce nella sessione attuale per la proiezione';
+        rankBadgeEl.style.background = '#334155';
+        rankBadgeEl.style.color = '#cbd5e1';
+        rankBadgeEl.innerText = 'IN ATTESA';
       } else {
+        const factorTo60 = 60 / sessArrowsCount;
+        const projected60 = Math.round(sessScore * factorTo60);
+        const factorLabel = Number.isInteger(factorTo60) ? `× ${factorTo60}` : `× ${factorTo60.toFixed(2)}`;
+        const diff = projected60 - 380;
+        const diffStr = diff >= 0 ? `+${diff} pt rispetto a 380` : `${diff} pt sotto i 380`;
+
+        rankScoreEl.innerText = `${projected60} pt`;
+        rankDetailEl.innerText = `Calcolo: ${sessScore} pt ${factorLabel} (da ${sessArrowsCount} a 60 frecce) • ${diffStr}`;
+
+        if (projected60 >= 380) {
+          rankCard.style.borderColor = '#10b981';
+          rankScoreEl.style.color = '#10b981';
+          rankBadgeEl.style.background = 'rgba(16, 185, 129, 0.2)';
+          rankBadgeEl.style.color = '#10b981';
+          rankBadgeEl.innerText = '✅ IN RANKING (≥ 380)';
+        } else if (projected60 >= 350) {
+          rankCard.style.borderColor = '#f59e0b';
+          rankScoreEl.style.color = '#f59e0b';
+          rankBadgeEl.style.background = 'rgba(245, 158, 11, 0.2)';
+          rankBadgeEl.style.color = '#f59e0b';
+          rankBadgeEl.innerText = '⚠️ VICINO AL TARGET (350–379)';
+        } else {
+          rankCard.style.borderColor = '#ef4444';
+          rankScoreEl.style.color = '#ef4444';
+          rankBadgeEl.style.background = 'rgba(239, 68, 68, 0.2)';
+          rankBadgeEl.style.color = '#ef4444';
+          rankBadgeEl.innerText = '🔻 SOTTO TARGET (< 350)';
+        }
+      }
+
+      // 3. GRAFICO A TORTA (SOLO SESSIONE ATTUALE)
+      const pieContainer = document.getElementById('pie-colors-container');
+      if (sessArrowsCount === 0) {
+        pieContainer.innerHTML = `<div style="color:var(--text-muted);font-size:0.84rem;padding:12px 0;">Nessuna freccia nella sessione attuale.</div>`;
+      } else {
+        const colorBands = {
+          gold: { label: "Oro (X, 10, 9)", count: 0, color: "#facc15" },
+          red: { label: "Rosso (8, 7)", count: 0, color: "#ef4444" },
+          blue: { label: "Blu (6, 5)", count: 0, color: "#3b82f6" },
+          black: { label: "Nero (4, 3)", count: 0, color: "#64748b" },
+          white: { label: "Bianco (2, 1)", count: 0, color: "#e2e8f0" },
+          miss: { label: "Miss (0 / M)", count: 0, color: "#ef444444" }
+        };
+
+        arrows.forEach(a => {
+          const val = scoreToNumeric(a.score);
+          if (val >= 9) colorBands.gold.count++;
+          else if (val >= 7) colorBands.red.count++;
+          else if (val >= 5) colorBands.blue.count++;
+          else if (val >= 3) colorBands.black.count++;
+          else if (val >= 1) colorBands.white.count++;
+          else colorBands.miss.count++;
+        });
+
         let currentDeg = 0;
         const gradientParts = [];
         let legendHtml = '';
 
         Object.values(colorBands).forEach(band => {
-          const pct = ((band.count / totalScored) * 100).toFixed(1);
-          const deg = (band.count / totalScored) * 360;
+          const pct = ((band.count / sessArrowsCount) * 100).toFixed(1);
+          const deg = (band.count / sessArrowsCount) * 360;
           if (band.count > 0) {
             gradientParts.push(`${band.color} ${currentDeg}deg ${currentDeg + deg}deg`);
             currentDeg += deg;
@@ -1759,41 +2063,109 @@
 
         pieContainer.innerHTML = `
           <div class="donut-chart" style="background: conic-gradient(${gradientParts.join(', ')});">
-            <div class="donut-hole"><span class="big">${totalScored}</span><span class="small">Frecce</span></div>
+            <div class="donut-hole"><span class="big">${sessArrowsCount}</span><span class="small">Sessione</span></div>
           </div>
           <div class="legend-list">${legendHtml}</div>
         `;
       }
 
-      const barsContainer = document.getElementById('bars-direction-container');
-      if (totalScored === 0) {
-        barsContainer.innerHTML = `<div style="color:var(--text-muted);font-size:0.84rem;">Nessun dato rosata.</div>`;
-      } else {
-        const dirItems = [
-          { key: 'C', label: '🎯 Centro', color: '#10b981' },
-          { key: 'U', label: '▲ Alto', color: '#38bdf8' },
-          { key: 'D', label: '▼ Basso', color: '#f59e0b' },
-          { key: 'L', label: '◀ Sx', color: '#a855f7' },
-          { key: 'R', label: '▶ Dx', color: '#ec4899' }
-        ];
+      // 4 & 5. STATISTICHE E GRAFICI PER VOLÉE (SESSIONE ATTUALE)
+      const groupedVolees = groupArrowsByVolee(arrows);
+      const voleeAvgContainer = document.getElementById('volee-avg-chart-container');
+      const voleeAccPrecChart = document.getElementById('volee-acc-prec-chart');
+      const voleeStatsList = document.getElementById('volee-stats-list');
 
-        barsContainer.innerHTML = dirItems.map(d => {
-          const cnt = dirCounts[d.key] || 0;
-          const pct = ((cnt / totalScored) * 100).toFixed(1);
-          return `
-            <div class="bar-row">
-              <div class="bar-label-line"><span>${d.label}</span><span>${cnt} (${pct}%)</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${d.color};"></div></div>
+      if (groupedVolees.length === 0) {
+        voleeAvgContainer.innerHTML = `<div style="color:var(--text-muted);font-size:0.82rem;padding:10px;">Inserisci almeno una freccia nella sessione attuale.</div>`;
+        voleeAccPrecChart.innerHTML = `<div style="color:var(--text-muted);font-size:0.82rem;padding:10px;">Nessuna volée attiva.</div>`;
+        voleeStatsList.innerHTML = '';
+      } else {
+        const vMetrics = groupedVolees.map(g => {
+          const m = computeVoleeMetrics(g.arrows.map(x => x.arrow));
+          return { volee: g.volee, count: g.arrows.length, ...m };
+        });
+
+        const svgW = Math.max(320, vMetrics.length * 68);
+        const svgH = 175;
+        const padX = 36;
+        const padY = 26;
+        const plotW = svgW - padX * 2;
+        const plotH = svgH - padY * 2;
+
+        const sessAvgY = padY + plotH - (sessAvg / 10) * plotH;
+
+        const pts = vMetrics.map((m, idx) => {
+          const x = vMetrics.length === 1 ? svgW / 2 : padX + (idx / (vMetrics.length - 1)) * plotW;
+          const y = padY + plotH - (m.avg / 10) * plotH;
+          return { x, y, avg: m.avg.toFixed(2), volee: m.volee };
+        });
+
+        const poly = pts.map(p => `${p.x},${p.y}`).join(' ');
+        const dots = pts.map(p => `
+          <circle cx="${p.x}" cy="${p.y}" r="5" fill="#3b82f6" stroke="#0f172a" stroke-width="2"/>
+          <text x="${p.x}" y="${p.y - 10}" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle">${p.avg}</text>
+          <text x="${p.x}" y="${svgH - 6}" fill="#94a3b8" font-size="10" text-anchor="middle">V${p.volee}</text>
+        `).join('');
+
+        voleeAvgContainer.innerHTML = `
+          <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}">
+            <line x1="${padX}" y1="${padY}" x2="${svgW - padX}" y2="${padY}" stroke="#1e293b" stroke-dasharray="4"/>
+            <line x1="${padX}" y1="${padY + plotH}" x2="${svgW - padX}" y2="${padY + plotH}" stroke="#334155"/>
+            <line x1="${padX}" y1="${sessAvgY}" x2="${svgW - padX}" y2="${sessAvgY}" stroke="#10b981" stroke-width="2" stroke-dasharray="6,4"/>
+            <text x="${svgW - padX}" y="${sessAvgY - 5}" fill="#10b981" font-size="10" font-weight="bold" text-anchor="end">Media Sess: ${sessAvg.toFixed(2)}</text>
+            ${pts.length > 1 ? `<polyline fill="none" stroke="#3b82f6" stroke-width="3" points="${poly}"/>` : ''}
+            ${dots}
+          </svg>
+        `;
+
+        const apPtsAcc = vMetrics.map((m, idx) => {
+          const x = vMetrics.length === 1 ? svgW / 2 : padX + (idx / (vMetrics.length - 1)) * plotW;
+          const y = padY + plotH - (m.accuracy / 100) * plotH;
+          return { x, y, val: m.accuracy, volee: m.volee };
+        });
+        const apPtsPrec = vMetrics.map((m, idx) => {
+          const x = vMetrics.length === 1 ? svgW / 2 : padX + (idx / (vMetrics.length - 1)) * plotW;
+          const y = padY + plotH - (m.precision / 100) * plotH;
+          return { x, y, val: m.precision, volee: m.volee };
+        });
+
+        voleeAccPrecChart.innerHTML = `
+          <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}">
+            <line x1="${padX}" y1="${padY}" x2="${svgW - padX}" y2="${padY}" stroke="#1e293b" stroke-dasharray="4"/>
+            <line x1="${padX}" y1="${padY + plotH}" x2="${svgW - padX}" y2="${padY + plotH}" stroke="#334155"/>
+            <text x="${padX}" y="14" fill="#a855f7" font-size="10" font-weight="bold">● Accuratezza %</text>
+            <text x="${padX + 100}" y="14" fill="#10b981" font-size="10" font-weight="bold">● Precisione %</text>
+            ${apPtsAcc.length > 1 ? `<polyline fill="none" stroke="#a855f7" stroke-width="2.5" points="${apPtsAcc.map(p => `${p.x},${p.y}`).join(' ')}"/>` : ''}
+            ${apPtsPrec.length > 1 ? `<polyline fill="none" stroke="#10b981" stroke-width="2.5" points="${apPtsPrec.map(p => `${p.x},${p.y}`).join(' ')}"/>` : ''}
+            ${apPtsAcc.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#a855f7"/>`).join('')}
+            ${apPtsPrec.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#10b981"/><text x="${p.x}" y="${svgH - 6}" fill="#94a3b8" font-size="10" text-anchor="middle">V${p.volee}</text>`).join('')}
+          </svg>
+        `;
+
+        voleeStatsList.innerHTML = vMetrics.map(m => `
+          <div class="volee-stat-row">
+            <div class="volee-stat-head">
+              <span>Volée #${m.volee} (${m.count} frecce)</span>
+              <span>${m.sum} pt • Media ${m.avg.toFixed(2)}</span>
             </div>
-          `;
-        }).join('');
+            <div class="bar-row">
+              <div class="bar-label-line"><span>Accuratezza (Raggruppamento)</span><span style="color:#a855f7">${m.accuracy}%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${m.accuracy}%; background:#a855f7;"></div></div>
+            </div>
+            <div class="bar-row" style="margin-bottom:0;">
+              <div class="bar-label-line"><span>Precisione (Vicinanza al Centro)</span><span style="color:#10b981">${m.precision}%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${m.precision}%; background:#10b981;"></div></div>
+            </div>
+          </div>
+        `).join('');
       }
 
+      // 6. GRAFICO TREND STORICO SESSIONI
       const trendContainer = document.getElementById('trend-chart-container');
       const chronological = [...sessionsHistory].reverse().filter(s => (s.scoredArrows || (s.arrows ? s.arrows.length : 0)) > 0);
 
       if (chronological.length === 0) {
-        trendContainer.innerHTML = `<div style="color:var(--text-muted);font-size:0.82rem;padding:10px;">Salva sessioni nello storico per vedere il grafico.</div>`;
+        trendContainer.innerHTML = `<div style="color:var(--text-muted);font-size:0.82rem;padding:10px;">Salva sessioni nello storico per vedere il trend storico.</div>`;
       } else {
         const svgW = Math.max(320, chronological.length * 65);
         const svgH = 160;
@@ -1831,14 +2203,14 @@
       const dirMap = { 'U': 'Sopra (Alto)', 'D': 'Sotto (Basso)', 'L': 'Sinistra', 'R': 'Destra', 'C': 'Centro' };
       let csvContent = "\uFEFF";
       csvContent += "Data;Volée;Numero Freccia;Punteggio;Valore Numerico;Deviazione;Note Sessione\r\n";
-      const vSize = parseInt(document.getElementById('volee-size').value, 10) || 3;
+      const vSize = getVoleeSize();
 
       if (exportAllHistory) {
         if (sessionsHistory.length === 0) { alert("Storico vuoto."); return; }
         sessionsHistory.forEach(sess => {
           const cleanNotes = (sess.notes || "").replace(/"/g, '""');
           (sess.arrows || []).forEach((arr, idx) => {
-            const vNum = Math.floor(idx / vSize) + 1;
+            const vNum = arr.volee || (Math.floor(idx / vSize) + 1);
             csvContent += `"${sess.date}";${vNum};${idx + 1};"${arr.score}";${scoreToNumeric(arr.score)};"${dirMap[arr.direction] || 'Centro'}";"${cleanNotes}"\r\n`;
           });
         });
@@ -1847,7 +2219,7 @@
         const date = document.getElementById('shoot-date').value || new Date().toISOString().split('T')[0];
         const cleanNotes = (document.getElementById('shoot-notes').value || "").replace(/"/g, '""');
         arrows.forEach((arr, idx) => {
-          const vNum = Math.floor(idx / vSize) + 1;
+          const vNum = arr.volee || (Math.floor(idx / vSize) + 1);
           csvContent += `"${date}";${vNum};${idx + 1};"${arr.score}";${scoreToNumeric(arr.score)};"${dirMap[arr.direction] || 'Centro'}";"${cleanNotes}"\r\n`;
         });
       }
