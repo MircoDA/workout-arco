@@ -208,7 +208,7 @@
       color: #cbd5e1;
       padding: 10px 0;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -226,7 +226,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 4px;
     }
 
     .spec-field {
@@ -252,7 +252,12 @@
       width: 100%;
     }
 
-    /* Stili generali riutilizzati */
+    .spec-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Stili generali */
     .tiro-header-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -272,7 +277,7 @@
       font-size: 0.82rem;
       color: var(--text-muted);
       font-weight: 600;
-      min-width: 65px;
+      min-width: 55px;
     }
 
     .date-input {
@@ -353,11 +358,27 @@
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 9px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 0.85rem;
+    }
+
+    .del-arrow-btn {
+      background: transparent;
+      color: #64748b;
+      border: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .del-arrow-btn:hover, .del-arrow-btn:active {
+      color: var(--danger);
+      background: rgba(239, 68, 68, 0.12);
     }
 
     .tiro-actions {
@@ -379,7 +400,7 @@
       border: none;
       padding: 13px;
       border-radius: 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -394,13 +415,32 @@
       border: none;
       padding: 13px;
       border-radius: 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+    }
+
+    .backup-json-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .backup-json-btn:active {
+      background: #475569;
     }
 
     .history-section {
@@ -666,6 +706,10 @@
       display: block;
     }
 
+    .guide-box strong {
+      color: #fff;
+    }
+
     .exercise-img-wrap {
       margin-bottom: 12px;
       border-radius: 10px;
@@ -773,6 +817,7 @@
       transform: translate(-50%, -50%);
       font-size: 0.9rem;
       font-weight: 800;
+      font-variant-numeric: tabular-nums;
     }
 
     .timer-controls {
@@ -811,7 +856,7 @@
       font-size: 0.75rem;
       cursor: pointer;
       width: 100%;
-      margin-top: 8px;
+      margin-top: 6px;
     }
   </style>
 </head>
@@ -822,7 +867,7 @@
     <p>Contafrecce &amp; Preparazione Polso-Sicuro</p>
   </header>
 
-  <!-- TAB NAVIGATION: La prima è il Contafrecce, l'ultima a destra è l'Allenamento -->
+  <!-- TAB NAVIGATION: Prima Contafrecce, Ultimo Allenamento a destra -->
   <div class="nav-tabs">
     <button class="nav-tab active" id="tab-tiro" onclick="switchMainTab('tiro')">
       🎯 Contafrecce
@@ -873,16 +918,17 @@
         </div>
 
         <div class="rosata-bar" id="rosata-analysis">
-          <span>Tendenza Rosata: inserisci i tiri per calcolare</span>
+          <span>🎯 Tendenza Rosata: premi il pulsante verde sotto per iniziare</span>
         </div>
       </div>
 
-      <!-- ACCELERATORE DI INSERIMENTO: GRANDE PULSANTE + CARD INSERIMENTO RAPIDO -->
+      <!-- GRANDE PULSANTE AGGIUNGI FRECCIA -->
       <button class="big-add-btn" onclick="addNewArrow()">
         ➕ AGGIUNGI FRECCIA
       </button>
 
-      <div class="latest-arrow-box" id="latest-input-card">
+      <!-- CARD INSERIMENTO RAPIDO ULTIMA FRECCIA -->
+      <div class="latest-arrow-box" id="latest-input-card" style="display:none;">
         <div class="latest-title">
           <span>Ultima Freccia Registrata (#<span id="latest-idx">0</span>)</span>
           <span style="color:var(--text-muted)">Tocca per modificare</span>
@@ -891,11 +937,11 @@
         <div class="score-big-grid" id="latest-score-grid"></div>
         <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">Posizione sul bersaglio (Rosata):</div>
         <div class="target-pad-grid" id="latest-pad-grid">
-          <button class="pad-btn" onclick="setLatestDir('U')">▲ Alto</button>
-          <button class="pad-btn" onclick="setLatestDir('L')">◀ Sx</button>
-          <button class="pad-btn active" onclick="setLatestDir('C')">🎯 Centro</button>
-          <button class="pad-btn" onclick="setLatestDir('R')">▶ Dx</button>
-          <button class="pad-btn" onclick="setLatestDir('D')">▼ Basso</button>
+          <button class="pad-btn" data-dir="U" onclick="setLatestDir('U')">▲ Alto</button>
+          <button class="pad-btn" data-dir="L" onclick="setLatestDir('L')">◀ Sx</button>
+          <button class="pad-btn active" data-dir="C" onclick="setLatestDir('C')">🎯 Centro</button>
+          <button class="pad-btn" data-dir="R" onclick="setLatestDir('R')">▶ Dx</button>
+          <button class="pad-btn" data-dir="D" onclick="setLatestDir('D')">▼ Basso</button>
         </div>
       </div>
 
@@ -905,19 +951,19 @@
         <div class="bow-specs-grid">
           <div class="spec-field">
             <span class="spec-label">Brace Height (cm / in):</span>
-            <input type="text" id="bow-brace" class="spec-input" placeholder="Es. 22 cm" onchange="saveBowSpecs()">
+            <input type="text" id="bow-brace" class="spec-input" placeholder="Es. 22 cm" oninput="saveBowSpecs()">
           </div>
           <div class="spec-field">
             <span class="spec-label">Libbraggio (lbs):</span>
-            <input type="text" id="bow-pounds" class="spec-input" placeholder="Es. 38 lbs" onchange="saveBowSpecs()">
+            <input type="text" id="bow-pounds" class="spec-input" placeholder="Es. 38 lbs" oninput="saveBowSpecs()">
           </div>
           <div class="spec-field">
             <span class="spec-label">Allungo (pollici):</span>
-            <input type="text" id="bow-draw" class="spec-input" placeholder="Es. 28.5\"" onchange="saveBowSpecs()">
+            <input type="text" id="bow-draw" class="spec-input" placeholder="Es. 28.5&quot;" oninput="saveBowSpecs()">
           </div>
           <div class="spec-field">
             <span class="spec-label">Tacche / Riferimenti Patella:</span>
-            <input type="text" id="bow-patella" class="spec-input" placeholder="Es. Tacca 3 mirino" onchange="saveBowSpecs()">
+            <input type="text" id="bow-patella" class="spec-input" placeholder="Es. Tacca 3 patella" oninput="saveBowSpecs()">
           </div>
         </div>
       </div>
@@ -937,6 +983,17 @@
           <button class="export-excel-btn" style="background:#0284c7;" onclick="exportToExcelCSV(true)">
             📚 Excel Storico
           </button>
+        </div>
+
+        <!-- BACKUP E RIPRISTINO JSON DA TELEFONO -->
+        <div class="btn-row-2">
+          <button class="backup-json-btn" onclick="exportJSONBackup()">
+            ⬇️ Backup JSON
+          </button>
+          <button class="backup-json-btn" onclick="document.getElementById('import-json-file').click()">
+            ⬆️ Ripristina JSON
+          </button>
+          <input type="file" id="import-json-file" accept=".json,application/json" style="display:none;" onchange="importJSONBackup(event)">
         </div>
 
         <button class="clear-data-btn" onclick="resetCurrentSession()">
@@ -979,7 +1036,7 @@
 
       <div class="chart-card">
         <div class="chart-title">🎨 Distribuzione Punteggi (Colori Bersaglio)</div>
-        <div class="chart-subtitle">Calcolato su tutte le frecce registrate nello storico</div>
+        <div class="chart-subtitle">Calcolato su tutte le frecce registrate nello storico (+ sessione attiva)</div>
         <div id="pie-colors-container" class="pie-layout"></div>
       </div>
 
@@ -999,7 +1056,7 @@
     <!-- SCHEDA 3: ALLENAMENTO (Ultimo a destra) -->
     <div id="view-workout" class="section-view">
       <div class="warmup-banner">
-        <strong>🔥 Pre-Attivazione (3 min):</strong> 15 circonduzioni lente delle spalle e 10 aperture scapolari a braccia tese senza peso.
+        <strong>🔥 Pre-Attivazione (3 min):</strong> Prima di iniziare esegui 15 circonduzioni lente delle spalle all'indietro e 10 aperture scapolari a braccia tese senza peso.
       </div>
 
       <div class="day-selector">
@@ -1078,17 +1135,17 @@
           target: "Gran Dorsale & Romboidi",
           wrist: "Presa neutra o prona a uncino (polso dritto in asse)",
           image: "img/trazioni.jpg",
-          instructions: "<strong>Esecuzione Biomeccanica:</strong><br>1. Impugna la sbarra con presa neutra o prona.<br>2. Deprimi le scapole.<br>3. Tira il petto verso l'alto tenendo il polso monolitico.",
+          instructions: "<strong>Esecuzione Biomeccanica:</strong><br>1. Impugna la sbarra con presa neutra (palmi che si guardano) o prona agganciando con le dita.<br>2. Prima di piegare i gomiti, <strong>deprimi le scapole</strong> (lontane dalle orecchie).<br>3. Tira il petto verso l'alto tenendo il polso monolitico.<br>4. <em>Focus Tiro:</em> Se fai le negative, sali con una sedia e impiega 5 secondi costanti per scendere.",
           defaultRest: 90,
           sets: [{ rep: "5", load: "Corpo" }, { rep: "5", load: "Corpo" }, { rep: "5", load: "Corpo" }, { rep: "5", load: "Corpo" }]
         },
         {
           id: "w1_row",
-          title: "Rematore Monolaterale Manubrio",
-          target: "Romboidi & Trapezio",
-          wrist: "Presa a martello; appoggia il gomito libero",
+          title: "Rematore Monolaterale Manubrio (+ Pausa 2\")",
+          target: "Romboidi & Trapezio Medio",
+          wrist: "Presa a martello; appoggia il gomito libero, MAI il palmo",
           image: "img/rematore.jpg",
-          instructions: "<strong>Esecuzione:</strong> Appoggia l'avambraccio su una panca, tira il manubrio da 7.5 kg portando il gomito radente al fianco con pausa di 2 secondi in cima.",
+          instructions: "<strong>Esecuzione Biomeccanica:</strong><br>1. Busto inclinato a 45°-60°, colonna neutra. Appoggia l'avambraccio non allenato su una panca/tavolo (polso libero nel vuoto).<br>2. Tira il manubrio da 7.5 kg portando il gomito verso l'anca come quando apri la corda.<br>3. <strong>Isometria Arciere:</strong> Arrivato in cima, blocca la scapola chiusa per <strong>2 secondi netti</strong>, poi scendi lentamente.",
           defaultRest: 60,
           sets: [{ rep: "10-12", load: "7.5 kg" }, { rep: "10-12", load: "7.5 kg" }, { rep: "10-12", load: "7.5 kg" }]
         },
@@ -1096,29 +1153,29 @@
           id: "w1_ytw",
           title: "Y-T-W Prono Isometrico",
           target: "Trapezio Inferiore & Cuffia",
-          wrist: "Pollici al soffitto, mano scarica",
+          wrist: "Pollici al soffitto, mano scarica, zero compressione",
           image: "img/ytw.jpg",
-          instructions: "<strong>Esecuzione:</strong> Prono a terra, esegui Y, T e W con tenuta di 2 secondi a ripetizione.",
+          instructions: "<strong>Esecuzione Biomeccanica:</strong><br>1. A pancia in giù, fronte su un asciugamano.<br>2. <strong>Y (45° avanti):</strong> attiva il trapezio inferiore.<br>3. <strong>T (90° fuori):</strong> attiva deltoide posteriore e romboidi.<br>4. <strong>W (gomiti stretti):</strong> extrarotazione della cuffia.<br>Mantieni 2 secondi di tenuta isometrica a ogni ripetizione.",
           defaultRest: 60,
           sets: [{ rep: "8 Y-T-W", load: "Corpo" }, { rep: "8 Y-T-W", load: "Corpo" }, { rep: "8 Y-T-W", load: "Corpo" }]
         },
         {
           id: "w1_deadhang",
-          title: "Dead Hang (Decompressione)",
-          target: "Spalle & Colonna",
-          wrist: "Trazione assiale di scarico",
+          title: "Dead Hang (Decompressione Articolare)",
+          target: "Decompressione Spalle & Colonna",
+          wrist: "Trazione assiale; decomprime il carpo anziché schiacciarlo",
           image: "img/deadhang.jpg",
-          instructions: "<strong>Esecuzione:</strong> Sospensione passiva a braccia distese per 30 secondi.",
+          instructions: "<strong>Esecuzione Biomeccanica:</strong><br>1. Appenditi alla sbarra a braccia distese.<br>2. Rilassa completamente il tratto lombare e lascia che il peso del bacino allunghi la schiena.<br>3. Respira profondamente col diaframma per 25-30 secondi.",
           defaultRest: 60,
           sets: [{ rep: "30s", load: "Corpo" }, { rep: "30s", load: "Corpo" }, { rep: "30s", load: "Corpo" }]
         },
         {
           id: "w1_deadbug",
-          title: "Dead Bug",
-          target: "Core & Stabilità",
-          wrist: "Mani libere in aria",
+          title: "Dead Bug (Anti-Inarcamento Lombare)",
+          target: "Core & Stabilità Tiro",
+          wrist: "Mani libere verso il soffitto, zero appoggio",
           image: "img/deadbug.jpg",
-          instructions: "<strong>Esecuzione:</strong> Lombari schiacciati a terra, estendi braccio e gamba opposta.",
+          instructions: "<strong>Esecuzione Biomeccanica:</strong><br>1. Supino, zona lombare incollata a terra.<br>2. Estendi lentamente braccio destro indietro e gamba sinistra avanti.<br>3. Espira tutta l'aria mentre distendi gli arti per attivare il trasverso dell'addome.",
           defaultRest: 45,
           sets: [{ rep: "10/lato", load: "Corpo" }, { rep: "10/lato", load: "Corpo" }, { rep: "10/lato", load: "Corpo" }]
         }
@@ -1128,49 +1185,49 @@
           id: "w2_scappull",
           title: "Trazioni Scapolari alla Sbarra",
           target: "Fissatori Spalla d'Arco",
-          wrist: "Gomiti e polsi bloccati",
+          wrist: "Gomiti e polsi bloccati; muovi solo le scapole",
           image: "img/scapolari.jpg",
-          instructions: "<strong>Esecuzione:</strong> Solleva il petto di pochi centimetri muovendo solo le scapole.",
+          instructions: "<strong>Esecuzione Biomeccanica:</strong><br>1. Appeso alla sbarra a braccia completamente dritte.<br>2. Senza piegare i gomiti, spingi le spalle lontano dalle orecchie sollevando il corpo di 5-8 cm.<br>3. Tieni la posizione alta per <strong>2 secondi</strong>.",
           defaultRest: 60,
           sets: [{ rep: "10", load: "Corpo" }, { rep: "10", load: "Corpo" }, { rep: "10", load: "Corpo" }]
         },
         {
           id: "w2_reardelt",
-          title: "Alzate Posteriori a 90°",
-          target: "Deltoide Posteriore",
-          wrist: "Presa neutra solida",
+          title: "Alzate Posteriori a 90° con Manubri",
+          target: "Deltoide Posteriore (Rilascio & Mira)",
+          wrist: "Presa neutra solida, polso bloccato",
           image: "img/alzate.jpg",
-          instructions: "<strong>Esecuzione:</strong> Busto flesso a 90°, aperture a croce con manubri da 7.5 kg.",
+          instructions: "<strong>Esecuzione Biomeccanica:</strong><br>1. Busto flesso in avanti quasi parallelo al suolo, schiena piatta.<br>2. Apri le braccia a croce guidando il movimento con i gomiti.<br>3. Rinforza il muscolo che gestisce la back-tension e il rilascio pulito.",
           defaultRest: 60,
           sets: [{ rep: "12", load: "7.5 kg" }, { rep: "12", load: "7.5 kg" }, { rep: "12", load: "7.5 kg" }]
         },
         {
           id: "w2_lunges",
           title: "Affondi Statici Zavorrati",
-          target: "Stabilità Anca",
-          wrist: "Manubri lungo i fianchi",
+          target: "Base Stabile Contro-Vento",
+          wrist: "Braccia a peso morto lungo i fianchi",
           image: "img/affondi.jpg",
-          instructions: "<strong>Esecuzione:</strong> Affondo verticale con manubri come zavorra.",
+          instructions: "<strong>Esecuzione Biomeccanica:</strong><br>1. Passo ampio, manubri tenuti lungo i fianchi senza flettere i polsi.<br>2. Scendi fino a 90° con entrambe le ginocchia mantenendo il busto verticale.<br>3. Costruisce stabilità nelle gambe e nelle anche per non oscillare mentre miri.",
           defaultRest: 60,
           sets: [{ rep: "10/lato", load: "2x7.5 kg" }, { rep: "10/lato", load: "2x7.5 kg" }, { rep: "10/lato", load: "2x7.5 kg" }]
         },
         {
           id: "w2_wallslides",
-          title: "Scapular Wall Slides",
+          title: "Scapular Wall Slides al Muro",
           target: "Gran Dentato Anteriore",
-          wrist: "Dorso mano al muro",
+          wrist: "Dorso mano sfiora il muro senza pressione",
           image: "img/wallslides.jpg",
-          instructions: "<strong>Esecuzione:</strong> Scorrimento a W sul muro senza staccare i lombari.",
+          instructions: "<strong>Esecuzione Biomeccanica:</strong><br>1. Schiena, glutei e gomiti contro il muro.<br>2. Fai scorrere le braccia da 'W' a 'Y' senza mai staccare la zona lombare dalla parete.<br>3. Stabilizza la scapola del braccio d'arco.",
           defaultRest: 60,
           sets: [{ rep: "12", load: "Corpo" }, { rep: "12", load: "Corpo" }, { rep: "12", load: "Corpo" }]
         },
         {
           id: "w2_plank",
-          title: "Plank su Avambracci",
+          title: "Plank su Avambracci (Zero Carpo)",
           target: "Core Isometrico",
-          wrist: "Peso sui gomiti",
+          wrist: "Peso al 100% sui gomiti; mani rilassate",
           image: "img/plank.jpg",
-          instructions: "<strong>Esecuzione:</strong> Tenuta isometrica addominale.",
+          instructions: "<strong>Esecuzione Biomeccanica:</strong><br>1. Appoggia solo gomiti e avambracci a terra.<br>2. Stringi forte i glutei e tira l'ombelico in dentro.<br>3. Allena la tenuta isometrica del tronco identica alla postura di tiro.",
           defaultRest: 60,
           sets: [{ rep: "45s", load: "Corpo" }, { rep: "45s", load: "Corpo" }, { rep: "45s", load: "Corpo" }]
         }
@@ -1334,7 +1391,7 @@
       const savedVoleeSize = localStorage.getItem('archery_volee_size');
 
       document.getElementById('shoot-date').value = savedDate || new Date().toISOString().split('T')[0];
-      if (savedNotes) document.getElementById('shoot-notes').value = savedNotes;
+      document.getElementById('shoot-notes').value = savedNotes || '';
       if (savedVoleeSize) document.getElementById('volee-size').value = savedVoleeSize;
 
       // Carica Dati Arco
@@ -1374,8 +1431,8 @@
       arrows.push({ score: "10", direction: "C" });
       saveShootingData();
       renderArrows();
-      // Scroll automatico o focus sull'ultima inserita
-      window.scrollTo({ top: 250, behavior: 'smooth' });
+      const card = document.getElementById('latest-input-card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function deleteArrow(index) {
@@ -1384,56 +1441,46 @@
       renderArrows();
     }
 
-    function updateScore(index, val) {
-      arrows[index].score = val;
-      saveShootingData();
-      renderArrows();
-    }
-
-    function toggleDirection(index, dir) {
-      arrows[index].direction = (arrows[index].direction === dir) ? "C" : dir;
-      saveShootingData();
-      renderArrows();
-    }
-
     function setLatestDir(dir) {
       if (arrows.length === 0) addNewArrow();
-      const lastIdx = arrows.length - 1;
-      arrows[lastIdx].direction = dir;
+      arrows[arrows.length - 1].direction = dir;
       saveShootingData();
       renderArrows();
     }
 
     function setLatestScore(val) {
       if (arrows.length === 0) addNewArrow();
-      const lastIdx = arrows.length - 1;
-      arrows[lastIdx].score = val;
+      arrows[arrows.length - 1].score = val;
       saveShootingData();
       renderArrows();
+    }
+
+    function dirToTextShort(d) {
+      if (d === 'U') return '▲ Alto';
+      if (d === 'D') return '▼ Basso';
+      if (d === 'L') return '◀ Sx';
+      if (d === 'R') return '▶ Dx';
+      return '🎯 Centro';
     }
 
     function renderArrows() {
       const container = document.getElementById('arrows-container');
       container.innerHTML = '';
       const vSize = parseInt(document.getElementById('volee-size').value, 10) || 3;
-
       const scoresList = ["X", "10", "9", "8", "7", "6", "5", "4", "3", "2", "1", "M"];
 
-      // Renderizza card dell'ultima freccia per inserimento rapido in evidenza
       if (arrows.length > 0) {
         const last = arrows[arrows.length - 1];
         document.getElementById('latest-idx').innerText = arrows.length;
-        
+
         const scoreGridEl = document.getElementById('latest-score-grid');
         scoreGridEl.innerHTML = scoresList.map(s => `
           <button class="score-pill-btn ${last.score === s ? 'active' : ''}" onclick="setLatestScore('${s}')">${s === 'M' ? '0' : s}</button>
         `).join('');
 
-        // Aggiorna active sul pad direzionale
-        const padBtns = document.querySelectorAll('.target-pad-grid .pad-btn');
+        const padBtns = document.querySelectorAll('#latest-pad-grid .pad-btn');
         padBtns.forEach(btn => {
-          btn.classList.remove('active');
-          if (btn.innerText.includes(dirToTextShort(last.direction))) btn.classList.add('active');
+          btn.classList.toggle('active', btn.dataset.dir === (last.direction || 'C'));
         });
         document.getElementById('latest-input-card').style.display = 'block';
       } else {
@@ -1457,20 +1504,12 @@
         item.className = 'arrow-mini-row';
         item.innerHTML = `
           <span><b>#${idx + 1}</b> • Punti: <b style="color:var(--accent)">${arr.score}</b> (${dirToTextShort(arr.direction)})</span>
-          <button class="del-arrow-btn" onclick="deleteArrow(${idx})">✕</button>
+          <button class="del-arrow-btn" onclick="deleteArrow(${idx})" title="Elimina freccia">✕</button>
         `;
         container.appendChild(item);
       });
 
       updateStats();
-    }
-
-    function dirToTextShort(d) {
-      if (d === 'U') return '▲ Alto';
-      if (d === 'D') return '▼ Basso';
-      if (d === 'L') return '◀ Sx';
-      if (d === 'R') return '▶ Dx';
-      return '🎯 Centro';
     }
 
     function updateStats() {
@@ -1494,7 +1533,7 @@
 
       const rosataEl = document.getElementById('rosata-analysis');
       if (totalArrows === 0) {
-        rosataEl.innerHTML = `<span>🎯 Tendenza Rosata: premi il pulsante verde sopra per iniziare</span>`;
+        rosataEl.innerHTML = `<span>🎯 Tendenza Rosata: premi il pulsante verde sotto per iniziare</span>`;
       } else {
         rosataEl.innerHTML = `
           <span>🎯 C: <b style="color:#10b981">${dirs.C}</b></span>
@@ -1535,7 +1574,7 @@
     }
 
     function deleteHistorySession(id) {
-      if (confirm('Rimuovere sessione?')) {
+      if (confirm('Rimuovere questa sessione dallo storico?')) {
         sessionsHistory = sessionsHistory.filter(s => s.id !== id);
         localStorage.setItem('archery_history', JSON.stringify(sessionsHistory));
         renderHistory();
@@ -1552,15 +1591,15 @@
         <div class="history-card">
           <div>
             <strong style="color:#fff;">📅 ${s.date}</strong> — <span style="color:var(--accent);font-weight:700;">${s.totalScore} pt</span> (Media: ${s.avg})<br>
-            <span style="color:var(--text-muted);font-size:0.75rem;">Frecce: ${s.scoredArrows} ${s.notes ? '• ' + s.notes : ''}</span>
+            <span style="color:var(--text-muted);font-size:0.75rem;">Frecce: ${s.scoredArrows || (s.arrows ? s.arrows.length : 0)} ${s.notes ? '• ' + s.notes : ''}</span>
           </div>
-          <button class="del-arrow-btn" onclick="deleteHistorySession(${s.id})">✕</button>
+          <button class="del-arrow-btn" onclick="deleteHistorySession(${s.id})" title="Elimina sessione">✕</button>
         </div>
       `).join('');
     }
 
     function clearHistory() {
-      if (confirm('Cancellare tutto lo storico?')) {
+      if (confirm('Vuoi cancellare definitivamente tutto lo storico?')) {
         sessionsHistory = [];
         localStorage.removeItem('archery_history');
         renderHistory();
@@ -1568,11 +1607,84 @@
     }
 
     function resetCurrentSession() {
-      if (confirm('Svuotare il tabellone?')) {
+      if (confirm('Svuotare il tabellone della sessione corrente?')) {
         arrows = [];
         saveShootingData();
         renderArrows();
       }
+    }
+
+    // --- BACKUP & RIPRISTINO JSON (COMPLETO E SICURO SU TELEFONO) ---
+    function exportJSONBackup() {
+      const payload = {
+        app: "ArcheryPro",
+        exportedAt: new Date().toISOString(),
+        data: {}
+      };
+
+      Object.keys(localStorage).forEach(k => {
+        if (k.startsWith('archery_') || k.startsWith('w1_') || k.startsWith('w2_')) {
+          payload.data[k] = localStorage.getItem(k);
+        }
+      });
+
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const today = new Date().toISOString().split('T')[0];
+      link.href = url;
+      link.download = `backup_tiro_arco_${today}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function importJSONBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const dataObj = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+
+          if (!dataObj || typeof dataObj !== 'object') {
+            alert("File JSON non valido.");
+            return;
+          }
+
+          const validKeys = Object.keys(dataObj).filter(k =>
+            (k.startsWith('archery_') || k.startsWith('w1_') || k.startsWith('w2_')) &&
+            typeof dataObj[k] === 'string'
+          );
+
+          if (validKeys.length === 0) {
+            alert("Nessun dato Archery Pro trovato nel file selezionato.");
+            return;
+          }
+
+          if (!confirm(`Trovate ${validKeys.length} voci di backup. Vuoi ripristinare lo storico e le impostazioni dal file JSON?`)) {
+            return;
+          }
+
+          validKeys.forEach(k => {
+            localStorage.setItem(k, dataObj[k]);
+          });
+
+          initShootingDate();
+          renderWorkout(currentDay);
+          renderGlobalStats();
+          alert("Backup JSON ripristinato con successo!");
+        } catch (err) {
+          alert("Errore durante la lettura del file JSON. Controlla che il file non sia danneggiato.");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
     }
 
     // --- GRAFICI STATISTICHE ---
@@ -1678,7 +1790,7 @@
       }
 
       const trendContainer = document.getElementById('trend-chart-container');
-      const chronological = [...sessionsHistory].reverse().filter(s => s.scoredArrows > 0);
+      const chronological = [...sessionsHistory].reverse().filter(s => (s.scoredArrows || (s.arrows ? s.arrows.length : 0)) > 0);
 
       if (chronological.length === 0) {
         trendContainer.innerHTML = `<div style="color:var(--text-muted);font-size:0.82rem;padding:10px;">Salva sessioni nello storico per vedere il grafico.</div>`;
@@ -1694,7 +1806,7 @@
           const x = chronological.length === 1 ? svgW / 2 : padX + (idx / (chronological.length - 1)) * plotW;
           const avgVal = parseFloat(s.avg) || 0;
           const y = padY + plotH - (avgVal / 10) * plotH;
-          return { x, y, avgVal, date: s.date.slice(5) };
+          return { x, y, avgVal, date: (s.date || '').slice(5) };
         });
 
         const polylinePts = points.map(p => `${p.x},${p.y}`).join(' ');
@@ -1725,7 +1837,7 @@
         if (sessionsHistory.length === 0) { alert("Storico vuoto."); return; }
         sessionsHistory.forEach(sess => {
           const cleanNotes = (sess.notes || "").replace(/"/g, '""');
-          sess.arrows.forEach((arr, idx) => {
+          (sess.arrows || []).forEach((arr, idx) => {
             const vNum = Math.floor(idx / vSize) + 1;
             csvContent += `"${sess.date}";${vNum};${idx + 1};"${arr.score}";${scoreToNumeric(arr.score)};"${dirMap[arr.direction] || 'Centro'}";"${cleanNotes}"\r\n`;
           });
@@ -1741,12 +1853,14 @@
       }
 
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      link.setAttribute("href", URL.createObjectURL(blob));
+      link.setAttribute("href", url);
       link.setAttribute("download", exportAllHistory ? `storico_tiro_arco.csv` : `sessione_tiro_arco.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     ringCircle.style.strokeDasharray = `${circumference} ${circumference}`;
