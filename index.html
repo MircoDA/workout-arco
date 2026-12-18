@@ -128,6 +128,45 @@
     }
 
     /* STATO VOLÉE E PULSANTE MEMORIZZA FRECCIA */
+    .mode-switch {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      background: #1e293b;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 7px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--accent);
+      color: #064e3b;
+    }
+    .target-svg-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    #archery-target-svg {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      touch-action: manipulation;
+      cursor: crosshair;
+      border-radius: 50%;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
     .volee-status-pill {
       display: flex;
       justify-content: space-between;
@@ -1047,16 +1086,28 @@
           <span id="draft-preview" style="color:var(--text-muted)">Nessun punteggio</span>
         </div>
 
-        <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 5px;">1. Seleziona il punteggio:</div>
-        <div class="score-big-grid" id="latest-score-grid"></div>
+        <div class="mode-switch">
+          <button class="mode-btn active" id="mode-btn-target" onclick="setInputMode('target')">🎯 Bersaglio 40 cm</button>
+          <button class="mode-btn" id="mode-btn-manual" onclick="setInputMode('manual')">🔢 Tasti</button>
+        </div>
 
-        <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 5px;">2. Posizione sul bersaglio (Rosata):</div>
-        <div class="target-pad-grid" id="latest-pad-grid">
-          <button class="pad-btn" data-dir="U" onclick="selectDraftDir('U')">▲ Alto</button>
-          <button class="pad-btn" data-dir="L" onclick="selectDraftDir('L')">◀ Sx</button>
-          <button class="pad-btn active" data-dir="C" onclick="selectDraftDir('C')">🎯 Centro</button>
-          <button class="pad-btn" data-dir="R" onclick="selectDraftDir('R')">▶ Dx</button>
-          <button class="pad-btn" data-dir="D" onclick="selectDraftDir('D')">▼ Basso</button>
+        <div id="target-input-wrap" class="target-svg-wrap">
+          <svg id="archery-target-svg" viewBox="-22 -22 44 44" onclick="handleTargetClick(event)"></svg>
+          <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 6px;">Tocca il punto d'impatto sulla targa (40 cm)</div>
+        </div>
+
+        <div id="manual-input-wrap" style="display: none;">
+          <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 5px;">1. Seleziona il punteggio:</div>
+          <div class="score-big-grid" id="latest-score-grid"></div>
+
+          <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 5px;">2. Posizione sul bersaglio (Rosata):</div>
+          <div class="target-pad-grid" id="latest-pad-grid">
+            <button class="pad-btn" data-dir="U" onclick="selectDraftDir('U')">▲ Alto</button>
+            <button class="pad-btn" data-dir="L" onclick="selectDraftDir('L')">◀ Sx</button>
+            <button class="pad-btn active" data-dir="C" onclick="selectDraftDir('C')">🎯 Centro</button>
+            <button class="pad-btn" data-dir="R" onclick="selectDraftDir('R')">▶ Dx</button>
+            <button class="pad-btn" data-dir="D" onclick="selectDraftDir('D')">▼ Basso</button>
+          </div>
         </div>
 
         <button class="big-save-btn disabled" id="btn-save-arrow" onclick="commitDraftArrow()">
@@ -1597,6 +1648,93 @@
     let draftScore = null;
     let draftDir = "C";
 
+    let draftX = null;
+    let draftY = null;
+    let inputMode = 'target';
+
+    function setInputMode(mode) {
+      inputMode = mode;
+      document.getElementById('mode-btn-target').classList.toggle('active', mode === 'target');
+      document.getElementById('mode-btn-manual').classList.toggle('active', mode === 'manual');
+      document.getElementById('target-input-wrap').style.display = mode === 'target' ? 'flex' : 'none';
+      document.getElementById('manual-input-wrap').style.display = mode === 'manual' ? 'block' : 'none';
+      renderDraftControls();
+    }
+
+    function handleTargetClick(evt) {
+      const svg = document.getElementById('archery-target-svg');
+      const rect = svg.getBoundingClientRect();
+      // Converte il tocco in centimetri (-22 a +22, centro = 0,0)
+      const x = ((evt.clientX - rect.left) / rect.width) * 44 - 22;
+      const y = ((evt.clientY - rect.top) / rect.height) * 44 - 22;
+      const r = Math.sqrt(x * x + y * y);
+
+      // Calcolo punteggio targa World Archery 40 cm (raggio 20 cm, anelli da 2 cm)
+      if (r <= 1) draftScore = 'X';
+      else if (r <= 2) draftScore = '10';
+      else if (r <= 4) draftScore = '9';
+      else if (r <= 6) draftScore = '8';
+      else if (r <= 8) draftScore = '7';
+      else if (r <= 10) draftScore = '6';
+      else if (r <= 12) draftScore = '5';
+      else if (r <= 14) draftScore = '4';
+      else if (r <= 16) draftScore = '3';
+      else if (r <= 18) draftScore = '2';
+      else if (r <= 20) draftScore = '1';
+      else draftScore = 'M';
+
+      // Direzione automatica per compatibilità con lo storico
+      if (r <= 2) draftDir = 'C';
+      else if (Math.abs(x) > Math.abs(y)) draftDir = x > 0 ? 'R' : 'L';
+      else draftDir = y < 0 ? 'U' : 'D';
+
+      draftX = Math.round(x * 10) / 10;
+      draftY = Math.round(y * 10) / 10;
+      renderDraftControls();
+    }
+
+    function renderTargetSvg() {
+      const svg = document.getElementById('archery-target-svg');
+      if (!svg) return;
+
+      // Anelli ufficiali targa 40 cm (raggio in cm)
+      const rings = [
+        { r: 20, fill: '#f8fafc', stroke: '#334155' }, // 1 Bianco
+        { r: 18, fill: '#f8fafc', stroke: '#334155' }, // 2 Bianco
+        { r: 16, fill: '#1e293b', stroke: '#475569' }, // 3 Nero
+        { r: 14, fill: '#1e293b', stroke: '#475569' }, // 4 Nero
+        { r: 12, fill: '#3b82f6', stroke: '#1e293b' }, // 5 Blu
+        { r: 10, fill: '#3b82f6', stroke: '#1e293b' }, // 6 Blu
+        { r: 8,  fill: '#ef4444', stroke: '#1e293b' }, // 7 Rosso
+        { r: 6,  fill: '#ef4444', stroke: '#1e293b' }, // 8 Rosso
+        { r: 4,  fill: '#facc15', stroke: '#1e293b' }, // 9 Oro
+        { r: 2,  fill: '#facc15', stroke: '#1e293b' }, // 10 Oro
+        { r: 1,  fill: '#facc15', stroke: '#92400e' }  // X Interno
+      ];
+
+      let html = `<rect x="-22" y="-22" width="44" height="44" fill="#0f172a"/>`;
+      rings.forEach(ring => {
+        html += `<circle cx="0" cy="0" r="${ring.r}" fill="${ring.fill}" stroke="${ring.stroke}" stroke-width="0.22"/>`;
+      });
+      html += `<line x1="-0.4" y1="0" x2="0.4" y2="0" stroke="#92400e" stroke-width="0.18"/>`;
+      html += `<line x1="0" y1="-0.4" x2="0" y2="0.4" stroke="#92400e" stroke-width="0.18"/>`;
+
+      // Mostra le frecce già tirate nella volée corrente
+      const { voleeNum } = getNextVoleeInfo();
+      arrows.forEach(a => {
+        if (a.volee === voleeNum && typeof a.x === 'number' && typeof a.y === 'number') {
+          html += `<circle cx="${a.x}" cy="${a.y}" r="0.65" fill="#0f172a" stroke="#ffffff" stroke-width="0.25"/>`;
+        }
+      });
+
+      // Mostra il mirino della freccia che stai per salvare
+      if (draftX !== null && draftY !== null) {
+        html += `<circle cx="${draftX}" cy="${draftY}" r="0.95" fill="#10b981" stroke="#ffffff" stroke-width="0.3"/>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
     function scoreToNumeric(val) {
       if (val === 'X' || val === '10') return 10;
       if (val === 'M' || val === '0') return 0;
@@ -1697,9 +1835,16 @@
         return;
       }
       const { voleeNum } = getNextVoleeInfo();
-      arrows.push({ score: draftScore, direction: draftDir, volee: voleeNum });
+      const newArrow = { score: draftScore, direction: draftDir, volee: voleeNum };
+      if (inputMode === 'target' && draftX !== null && draftY !== null) {
+        newArrow.x = draftX;
+        newArrow.y = draftY;
+      }
+      arrows.push(newArrow);
       draftScore = null;
       draftDir = "C";
+      draftX = null;
+      draftY = null;
       saveShootingData();
       renderArrows();
     }
@@ -1753,6 +1898,8 @@
       padBtns.forEach(btn => {
         btn.classList.toggle('active', btn.dataset.dir === draftDir);
       });
+
+      renderTargetSvg();
     }
 
     function renderArrows() {
@@ -1977,7 +2124,7 @@
     }
 
     // --- METRICHE SHARED ---
-    function computeVoleeMetrics(voleeArrows) {
+   function computeVoleeMetrics(voleeArrows) {
       const n = voleeArrows.length;
       if (n === 0) return { avg: 0, accuracy: 0, precision: 0, sum: 0 };
 
@@ -1985,6 +2132,26 @@
       const sum = vals.reduce((acc, v) => acc + v, 0);
       const avg = sum / n;
 
+      // Controlla se le frecce hanno coordinate reali (x, y)
+      const withCoords = voleeArrows.filter(a => typeof a.x === 'number' && typeof a.y === 'number');
+
+      if (withCoords.length === n) {
+        // PRECISIONE REALE: distanza media dal centro (0,0) su raggio 20 cm
+        const meanDistFromCenter = withCoords.reduce((acc, a) => acc + Math.sqrt(a.x * a.x + a.y * a.y), 0) / n;
+        const precision = Math.round(Math.max(0, Math.min(100, (1 - meanDistFromCenter / 20) * 100)));
+
+        // ACCURATEZZA REALE: raggruppamento attorno al baricentro (cx, cy) della rosata
+        let accuracy = 100;
+        if (n > 1) {
+          const cx = withCoords.reduce((acc, a) => acc + a.x, 0) / n;
+          const cy = withCoords.reduce((acc, a) => acc + a.y, 0) / n;
+          const meanSpread = withCoords.reduce((acc, a) => acc + Math.sqrt(Math.pow(a.x - cx, 2) + Math.pow(a.y - cy, 2)), 0) / n;
+          accuracy = Math.round(Math.max(0, Math.min(100, (1 - meanSpread / 12) * 100)));
+        }
+        return { avg, accuracy, precision, sum };
+      }
+
+      // FALLBACK per vecchio storico o inserimento manuale a tasti
       let precSum = 0;
       voleeArrows.forEach(a => {
         const base = a.score === 'X' ? 10 : scoreToNumeric(a.score);
