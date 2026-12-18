@@ -1093,8 +1093,11 @@
         </div>
 
         <div id="target-input-wrap" class="target-svg-wrap">
-          <svg id="archery-target-svg" viewBox="-22 -22 44 44" onclick="handleTargetClick(event)"></svg>
-          <div id="target-caption" style="font-size: 0.72rem; color: var(--text-muted); margin-top: 6px;">Tocca il punto d'impatto sulla targa (40 cm)</div>
+          <svg id="archery-target-svg" viewBox="-25 -25 50 50" onclick="handleTargetClick(event)"></svg>
+          <div id="target-caption" style="font-size: 0.72rem; color: var(--text-muted); margin-top: 6px;">Tocca il bersaglio o la fascia scura esterna per le M (40 cm)</div>
+          <button type="button" onclick="selectTargetMiss()" style="margin-top: 8px; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5; padding: 6px 14px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">
+            ❌ M (Fuori bersaglio / 0 pt)
+          </button>
         </div>
 
         <div id="manual-input-wrap" style="display: none;">
@@ -1680,36 +1683,62 @@
       renderDraftControls();
     }
 
+   function selectTargetMiss() {
+      draftScore = 'M';
+      draftDir = 'C';
+      draftX = null;
+      draftY = null;
+      renderDraftControls();
+    }
+
     function handleTargetClick(evt) {
       const svg = document.getElementById('archery-target-svg');
       const rect = svg.getBoundingClientRect();
-      // Coordinate normalizzate sulla targa (-22 a +22, raggio targa = 20)
-      const nx = ((evt.clientX - rect.left) / rect.width) * 44 - 22;
-      const ny = ((evt.clientY - rect.top) / rect.height) * 44 - 22;
+      // Coordinate SVG (-25 a +25, raggio bersaglio = 20, fascia M = 20..25)
+      const nx = ((evt.clientX - rect.left) / rect.width) * 50 - 25;
+      const ny = ((evt.clientY - rect.top) / rect.height) * 50 - 25;
       const r = Math.sqrt(nx * nx + ny * ny);
 
-      // Punteggio World Archery (proporzioni uguali per 40 cm e 60 cm)
-      if (r <= 1) draftScore = 'X';
-      else if (r <= 2) draftScore = '10';
-      else if (r <= 4) draftScore = '9';
-      else if (r <= 6) draftScore = '8';
-      else if (r <= 8) draftScore = '7';
-      else if (r <= 10) draftScore = '6';
-      else if (r <= 12) draftScore = '5';
-      else if (r <= 14) draftScore = '4';
-      else if (r <= 16) draftScore = '3';
-      else if (r <= 18) draftScore = '2';
-      else if (r <= 20) draftScore = '1';
-      else draftScore = 'M';
+      if (targetSize === 60) {
+        // 60 cm Ridotta (6-10 + X): 5 anelli da 4 unità SVG ciascuno (reali: 3 cm ciascuno, raggio 15 cm)
+        if (r <= 2) draftScore = 'X';
+        else if (r <= 4) draftScore = '10';
+        else if (r <= 8) draftScore = '9';
+        else if (r <= 12) draftScore = '8';
+        else if (r <= 16) draftScore = '7';
+        else if (r <= 20) draftScore = '6';
+        else draftScore = 'M';
 
-      if (r <= 2) draftDir = 'C';
-      else if (Math.abs(nx) > Math.abs(ny)) draftDir = nx > 0 ? 'R' : 'L';
-      else draftDir = ny < 0 ? 'U' : 'D';
+        if (r <= 4) draftDir = 'C';
+        else if (Math.abs(nx) > Math.abs(ny)) draftDir = nx > 0 ? 'R' : 'L';
+        else draftDir = ny < 0 ? 'U' : 'D';
 
-      // Salva le coordinate reali in cm (scala 1x per 40 cm, 1.5x per 60 cm)
-      const scale = targetSize / 40;
-      draftX = Math.round(nx * scale * 10) / 10;
-      draftY = Math.round(ny * scale * 10) / 10;
+        // Coordinate reali in cm (raggio 20 SVG = 15 cm reali)
+        draftX = Math.round(nx * 0.75 * 10) / 10;
+        draftY = Math.round(ny * 0.75 * 10) / 10;
+      } else {
+        // 40 cm Completa (1-10 + X): 10 anelli da 2 unità SVG ciascuno (reali: 2 cm ciascuno, raggio 20 cm)
+        if (r <= 1) draftScore = 'X';
+        else if (r <= 2) draftScore = '10';
+        else if (r <= 4) draftScore = '9';
+        else if (r <= 6) draftScore = '8';
+        else if (r <= 8) draftScore = '7';
+        else if (r <= 10) draftScore = '6';
+        else if (r <= 12) draftScore = '5';
+        else if (r <= 14) draftScore = '4';
+        else if (r <= 16) draftScore = '3';
+        else if (r <= 18) draftScore = '2';
+        else if (r <= 20) draftScore = '1';
+        else draftScore = 'M';
+
+        if (r <= 2) draftDir = 'C';
+        else if (Math.abs(nx) > Math.abs(ny)) draftDir = nx > 0 ? 'R' : 'L';
+        else draftDir = ny < 0 ? 'U' : 'D';
+
+        draftX = Math.round(nx * 10) / 10;
+        draftY = Math.round(ny * 10) / 10;
+      }
+
       renderDraftControls();
     }
 
@@ -1717,38 +1746,54 @@
       const svg = document.getElementById('archery-target-svg');
       if (!svg) return;
 
-      const rings = [
-        { r: 20, fill: '#f8fafc', stroke: '#334155' },
-        { r: 18, fill: '#f8fafc', stroke: '#334155' },
-        { r: 16, fill: '#1e293b', stroke: '#475569' },
-        { r: 14, fill: '#1e293b', stroke: '#475569' },
-        { r: 12, fill: '#3b82f6', stroke: '#1e293b' },
-        { r: 10, fill: '#3b82f6', stroke: '#1e293b' },
-        { r: 8,  fill: '#ef4444', stroke: '#1e293b' },
-        { r: 6,  fill: '#ef4444', stroke: '#1e293b' },
-        { r: 4,  fill: '#facc15', stroke: '#1e293b' },
-        { r: 2,  fill: '#facc15', stroke: '#1e293b' },
-        { r: 1,  fill: '#facc15', stroke: '#92400e' }
+      const rings40 = [
+        { r: 20, fill: '#f8fafc', stroke: '#334155' }, // 1 Bianco
+        { r: 18, fill: '#f8fafc', stroke: '#334155' }, // 2 Bianco
+        { r: 16, fill: '#1e293b', stroke: '#475569' }, // 3 Nero
+        { r: 14, fill: '#1e293b', stroke: '#475569' }, // 4 Nero
+        { r: 12, fill: '#0ea5e9', stroke: '#1e293b' }, // 5 Blu
+        { r: 10, fill: '#0ea5e9', stroke: '#1e293b' }, // 6 Blu
+        { r: 8,  fill: '#ef4444', stroke: '#1e293b' }, // 7 Rosso
+        { r: 6,  fill: '#ef4444', stroke: '#1e293b' }, // 8 Rosso
+        { r: 4,  fill: '#facc15', stroke: '#1e293b' }, // 9 Giallo
+        { r: 2,  fill: '#facc15', stroke: '#1e293b' }, // 10 Giallo
+        { r: 1,  fill: '#facc15', stroke: '#92400e' }  // X
       ];
 
-      let html = `<rect x="-22" y="-22" width="44" height="44" fill="#0f172a"/>`;
+      const rings60 = [
+        { r: 20, fill: '#0ea5e9', stroke: '#1e293b' }, // 6 Blu
+        { r: 16, fill: '#ef4444', stroke: '#1e293b' }, // 7 Rosso
+        { r: 12, fill: '#ef4444', stroke: '#1e293b' }, // 8 Rosso
+        { r: 8,  fill: '#facc15', stroke: '#1e293b' }, // 9 Giallo
+        { r: 4,  fill: '#facc15', stroke: '#1e293b' }, // 10 Giallo
+        { r: 2,  fill: '#facc15', stroke: '#92400e' }  // X
+      ];
+
+      const rings = targetSize === 60 ? rings60 : rings40;
+
+      let html = `<rect x="-25" y="-25" width="50" height="50" fill="#0f172a"/>`;
+      // Fascia esterna dedicata alle M
+      html += `<circle cx="0" cy="0" r="24.5" fill="#1e293b" stroke="#ef4444" stroke-width="0.3" stroke-dasharray="1.2,1.2"/>`;
+      html += `<text x="0" y="-21.4" fill="#ef4444" font-size="2.3" font-weight="bold" text-anchor="middle">M</text>`;
+      html += `<text x="0" y="23.2" fill="#ef4444" font-size="2.3" font-weight="bold" text-anchor="middle">M</text>`;
+
       rings.forEach(ring => {
         html += `<circle cx="0" cy="0" r="${ring.r}" fill="${ring.fill}" stroke="${ring.stroke}" stroke-width="0.22"/>`;
       });
-      html += `<line x1="-0.4" y1="0" x2="0.4" y2="0" stroke="#92400e" stroke-width="0.18"/>`;
-      html += `<line x1="0" y1="-0.4" x2="0" y2="0.4" stroke="#92400e" stroke-width="0.18"/>`;
+      html += `<line x1="-0.5" y1="0" x2="0.5" y2="0" stroke="#92400e" stroke-width="0.18"/>`;
+      html += `<line x1="0" y1="-0.5" x2="0" y2="0.5" stroke="#92400e" stroke-width="0.18"/>`;
 
       const { voleeNum } = getNextVoleeInfo();
+      const currentScale = targetSize === 60 ? 0.75 : 1;
+
       arrows.forEach(a => {
         if (a.volee === voleeNum && typeof a.x === 'number' && typeof a.y === 'number') {
-          const s = (a.targetSize || 40) / 40;
-          html += `<circle cx="${a.x / s}" cy="${a.y / s}" r="0.65" fill="#0f172a" stroke="#ffffff" stroke-width="0.25"/>`;
+          html += `<circle cx="${a.x / currentScale}" cy="${a.y / currentScale}" r="0.65" fill="#0f172a" stroke="#ffffff" stroke-width="0.25"/>`;
         }
       });
 
       if (draftX !== null && draftY !== null) {
-        const ds = targetSize / 40;
-        html += `<circle cx="${draftX / ds}" cy="${draftY / ds}" r="0.95" fill="#10b981" stroke="#ffffff" stroke-width="0.3"/>`;
+        html += `<circle cx="${draftX / currentScale}" cy="${draftY / currentScale}" r="0.95" fill="#10b981" stroke="#ffffff" stroke-width="0.3"/>`;
       }
 
       svg.innerHTML = html;
