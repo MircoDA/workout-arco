@@ -996,10 +996,14 @@
         <div class="field-row">
           <label class="field-label" for="shoot-date">Data:</label>
           <input type="date" id="shoot-date" class="date-input" onchange="saveShootingData()">
-          <select id="volee-size" class="date-input" style="max-width: 110px;" onchange="saveShootingData(); renderArrows();">
+          <select id="volee-size" class="date-input" style="max-width: 115px;" onchange="handleVoleeSizeChange()">
             <option value="3">Volée 3</option>
             <option value="6">Volée 6</option>
+            <option value="custom">Custom</option>
           </select>
+          <input type="number" id="volee-custom" class="date-input" min="1" max="60" value="4" placeholder="N°"
+                 style="max-width: 65px; display: none; text-align: center;"
+                 oninput="handleVoleeSizeChange()">
         </div>
         <div class="field-row">
           <label class="field-label" for="shoot-notes">Note:</label>
@@ -1600,8 +1604,21 @@
       return isNaN(n) ? 0 : n;
     }
 
-    function getVoleeSize() {
-      return parseInt(document.getElementById('volee-size').value, 10) || 3;
+   function getVoleeSize() {
+      const sel = document.getElementById('volee-size').value;
+      if (sel === 'custom') {
+        const customVal = parseInt(document.getElementById('volee-custom').value, 10);
+        return (isNaN(customVal) || customVal < 1) ? 1 : customVal;
+      }
+      return parseInt(sel, 10) || 3;
+    }
+
+    function handleVoleeSizeChange() {
+      const sel = document.getElementById('volee-size').value;
+      const customInput = document.getElementById('volee-custom');
+      customInput.style.display = sel === 'custom' ? 'block' : 'none';
+      saveShootingData();
+      renderArrows();
     }
 
     function getNextVoleeInfo() {
@@ -1622,6 +1639,11 @@
       document.getElementById('shoot-date').value = savedDate || new Date().toISOString().split('T')[0];
       document.getElementById('shoot-notes').value = savedNotes || '';
       if (savedVoleeSize) document.getElementById('volee-size').value = savedVoleeSize;
+
+      const savedVoleeCustom = localStorage.getItem('archery_volee_custom');
+      if (savedVoleeCustom) document.getElementById('volee-custom').value = savedVoleeCustom;
+      document.getElementById('volee-custom').style.display =
+        document.getElementById('volee-size').value === 'custom' ? 'block' : 'none';
 
       document.getElementById('bow-brace').value = localStorage.getItem('archery_bow_brace') || '';
       document.getElementById('bow-pounds').value = localStorage.getItem('archery_bow_pounds') || '';
@@ -1647,6 +1669,7 @@
       localStorage.setItem('archery_shoot_date', document.getElementById('shoot-date').value);
       localStorage.setItem('archery_shoot_notes', document.getElementById('shoot-notes').value);
       localStorage.setItem('archery_volee_size', document.getElementById('volee-size').value);
+      localStorage.setItem('archery_volee_custom', document.getElementById('volee-custom').value);
       localStorage.setItem('archery_arrows', JSON.stringify(arrows));
       updateStats();
     }
