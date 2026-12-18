@@ -1087,13 +1087,14 @@
         </div>
 
         <div class="mode-switch">
-          <button class="mode-btn active" id="mode-btn-target" onclick="setInputMode('target')">🎯 Bersaglio 40 cm</button>
+          <button class="mode-btn active" id="mode-btn-target40" onclick="setInputMode('target40')">🎯 40 cm</button>
+          <button class="mode-btn" id="mode-btn-target60" onclick="setInputMode('target60')">🎯 60 cm</button>
           <button class="mode-btn" id="mode-btn-manual" onclick="setInputMode('manual')">🔢 Tasti</button>
         </div>
 
         <div id="target-input-wrap" class="target-svg-wrap">
           <svg id="archery-target-svg" viewBox="-22 -22 44 44" onclick="handleTargetClick(event)"></svg>
-          <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 6px;">Tocca il punto d'impatto sulla targa (40 cm)</div>
+          <div id="target-caption" style="font-size: 0.72rem; color: var(--text-muted); margin-top: 6px;">Tocca il punto d'impatto sulla targa (40 cm)</div>
         </div>
 
         <div id="manual-input-wrap" style="display: none;">
@@ -1648,28 +1649,46 @@
     let draftScore = null;
     let draftDir = "C";
 
-    let draftX = null;
+   let draftX = null;
     let draftY = null;
     let inputMode = 'target';
+    let targetSize = 40;
 
     function setInputMode(mode) {
-      inputMode = mode;
-      document.getElementById('mode-btn-target').classList.toggle('active', mode === 'target');
+      if (mode === 'target40') {
+        inputMode = 'target';
+        targetSize = 40;
+      } else if (mode === 'target60') {
+        inputMode = 'target';
+        targetSize = 60;
+      } else {
+        inputMode = 'manual';
+      }
+
+      document.getElementById('mode-btn-target40').classList.toggle('active', mode === 'target40');
+      document.getElementById('mode-btn-target60').classList.toggle('active', mode === 'target60');
       document.getElementById('mode-btn-manual').classList.toggle('active', mode === 'manual');
-      document.getElementById('target-input-wrap').style.display = mode === 'target' ? 'flex' : 'none';
-      document.getElementById('manual-input-wrap').style.display = mode === 'manual' ? 'block' : 'none';
+      document.getElementById('target-input-wrap').style.display = inputMode === 'target' ? 'flex' : 'none';
+      document.getElementById('manual-input-wrap').style.display = inputMode === 'manual' ? 'block' : 'none';
+
+      const caption = document.getElementById('target-caption');
+      if (caption) caption.innerText = `Tocca il punto d'impatto sulla targa (${targetSize} cm)`;
+
+      draftScore = null;
+      draftX = null;
+      draftY = null;
       renderDraftControls();
     }
 
     function handleTargetClick(evt) {
       const svg = document.getElementById('archery-target-svg');
       const rect = svg.getBoundingClientRect();
-      // Converte il tocco in centimetri (-22 a +22, centro = 0,0)
-      const x = ((evt.clientX - rect.left) / rect.width) * 44 - 22;
-      const y = ((evt.clientY - rect.top) / rect.height) * 44 - 22;
-      const r = Math.sqrt(x * x + y * y);
+      // Coordinate normalizzate sulla targa (-22 a +22, raggio targa = 20)
+      const nx = ((evt.clientX - rect.left) / rect.width) * 44 - 22;
+      const ny = ((evt.clientY - rect.top) / rect.height) * 44 - 22;
+      const r = Math.sqrt(nx * nx + ny * ny);
 
-      // Calcolo punteggio targa World Archery 40 cm (raggio 20 cm, anelli da 2 cm)
+      // Punteggio World Archery (proporzioni uguali per 40 cm e 60 cm)
       if (r <= 1) draftScore = 'X';
       else if (r <= 2) draftScore = '10';
       else if (r <= 4) draftScore = '9';
@@ -1683,13 +1702,14 @@
       else if (r <= 20) draftScore = '1';
       else draftScore = 'M';
 
-      // Direzione automatica per compatibilità con lo storico
       if (r <= 2) draftDir = 'C';
-      else if (Math.abs(x) > Math.abs(y)) draftDir = x > 0 ? 'R' : 'L';
-      else draftDir = y < 0 ? 'U' : 'D';
+      else if (Math.abs(nx) > Math.abs(ny)) draftDir = nx > 0 ? 'R' : 'L';
+      else draftDir = ny < 0 ? 'U' : 'D';
 
-      draftX = Math.round(x * 10) / 10;
-      draftY = Math.round(y * 10) / 10;
+      // Salva le coordinate reali in cm (scala 1x per 40 cm, 1.5x per 60 cm)
+      const scale = targetSize / 40;
+      draftX = Math.round(nx * scale * 10) / 10;
+      draftY = Math.round(ny * scale * 10) / 10;
       renderDraftControls();
     }
 
@@ -1697,19 +1717,18 @@
       const svg = document.getElementById('archery-target-svg');
       if (!svg) return;
 
-      // Anelli ufficiali targa 40 cm (raggio in cm)
       const rings = [
-        { r: 20, fill: '#f8fafc', stroke: '#334155' }, // 1 Bianco
-        { r: 18, fill: '#f8fafc', stroke: '#334155' }, // 2 Bianco
-        { r: 16, fill: '#1e293b', stroke: '#475569' }, // 3 Nero
-        { r: 14, fill: '#1e293b', stroke: '#475569' }, // 4 Nero
-        { r: 12, fill: '#3b82f6', stroke: '#1e293b' }, // 5 Blu
-        { r: 10, fill: '#3b82f6', stroke: '#1e293b' }, // 6 Blu
-        { r: 8,  fill: '#ef4444', stroke: '#1e293b' }, // 7 Rosso
-        { r: 6,  fill: '#ef4444', stroke: '#1e293b' }, // 8 Rosso
-        { r: 4,  fill: '#facc15', stroke: '#1e293b' }, // 9 Oro
-        { r: 2,  fill: '#facc15', stroke: '#1e293b' }, // 10 Oro
-        { r: 1,  fill: '#facc15', stroke: '#92400e' }  // X Interno
+        { r: 20, fill: '#f8fafc', stroke: '#334155' },
+        { r: 18, fill: '#f8fafc', stroke: '#334155' },
+        { r: 16, fill: '#1e293b', stroke: '#475569' },
+        { r: 14, fill: '#1e293b', stroke: '#475569' },
+        { r: 12, fill: '#3b82f6', stroke: '#1e293b' },
+        { r: 10, fill: '#3b82f6', stroke: '#1e293b' },
+        { r: 8,  fill: '#ef4444', stroke: '#1e293b' },
+        { r: 6,  fill: '#ef4444', stroke: '#1e293b' },
+        { r: 4,  fill: '#facc15', stroke: '#1e293b' },
+        { r: 2,  fill: '#facc15', stroke: '#1e293b' },
+        { r: 1,  fill: '#facc15', stroke: '#92400e' }
       ];
 
       let html = `<rect x="-22" y="-22" width="44" height="44" fill="#0f172a"/>`;
@@ -1719,17 +1738,17 @@
       html += `<line x1="-0.4" y1="0" x2="0.4" y2="0" stroke="#92400e" stroke-width="0.18"/>`;
       html += `<line x1="0" y1="-0.4" x2="0" y2="0.4" stroke="#92400e" stroke-width="0.18"/>`;
 
-      // Mostra le frecce già tirate nella volée corrente
       const { voleeNum } = getNextVoleeInfo();
       arrows.forEach(a => {
         if (a.volee === voleeNum && typeof a.x === 'number' && typeof a.y === 'number') {
-          html += `<circle cx="${a.x}" cy="${a.y}" r="0.65" fill="#0f172a" stroke="#ffffff" stroke-width="0.25"/>`;
+          const s = (a.targetSize || 40) / 40;
+          html += `<circle cx="${a.x / s}" cy="${a.y / s}" r="0.65" fill="#0f172a" stroke="#ffffff" stroke-width="0.25"/>`;
         }
       });
 
-      // Mostra il mirino della freccia che stai per salvare
       if (draftX !== null && draftY !== null) {
-        html += `<circle cx="${draftX}" cy="${draftY}" r="0.95" fill="#10b981" stroke="#ffffff" stroke-width="0.3"/>`;
+        const ds = targetSize / 40;
+        html += `<circle cx="${draftX / ds}" cy="${draftY / ds}" r="0.95" fill="#10b981" stroke="#ffffff" stroke-width="0.3"/>`;
       }
 
       svg.innerHTML = html;
@@ -1829,7 +1848,7 @@
       renderDraftControls();
     }
 
-    function commitDraftArrow() {
+  function commitDraftArrow() {
       if (draftScore === null) {
         alert("Seleziona prima un punteggio (da X a 0) prima di memorizzare la freccia.");
         return;
@@ -1839,6 +1858,7 @@
       if (inputMode === 'target' && draftX !== null && draftY !== null) {
         newArrow.x = draftX;
         newArrow.y = draftY;
+        newArrow.targetSize = targetSize;
       }
       arrows.push(newArrow);
       draftScore = null;
@@ -2124,7 +2144,7 @@
     }
 
     // --- METRICHE SHARED ---
-   function computeVoleeMetrics(voleeArrows) {
+  function computeVoleeMetrics(voleeArrows) {
       const n = voleeArrows.length;
       if (n === 0) return { avg: 0, accuracy: 0, precision: 0, sum: 0 };
 
@@ -2132,20 +2152,23 @@
       const sum = vals.reduce((acc, v) => acc + v, 0);
       const avg = sum / n;
 
-      // Controlla se le frecce hanno coordinate reali (x, y)
       const withCoords = voleeArrows.filter(a => typeof a.x === 'number' && typeof a.y === 'number');
 
       if (withCoords.length === n) {
-        // PRECISIONE REALE: distanza media dal centro (0,0) su raggio 20 cm
-        const meanDistFromCenter = withCoords.reduce((acc, a) => acc + Math.sqrt(a.x * a.x + a.y * a.y), 0) / n;
+        // Normalizza le coordinate in base alla dimensione della targa (40 o 60 cm)
+        const norm = withCoords.map(a => {
+          const s = (a.targetSize || 40) / 40;
+          return { x: a.x / s, y: a.y / s };
+        });
+
+        const meanDistFromCenter = norm.reduce((acc, p) => acc + Math.sqrt(p.x * p.x + p.y * p.y), 0) / n;
         const precision = Math.round(Math.max(0, Math.min(100, (1 - meanDistFromCenter / 20) * 100)));
 
-        // ACCURATEZZA REALE: raggruppamento attorno al baricentro (cx, cy) della rosata
         let accuracy = 100;
         if (n > 1) {
-          const cx = withCoords.reduce((acc, a) => acc + a.x, 0) / n;
-          const cy = withCoords.reduce((acc, a) => acc + a.y, 0) / n;
-          const meanSpread = withCoords.reduce((acc, a) => acc + Math.sqrt(Math.pow(a.x - cx, 2) + Math.pow(a.y - cy, 2)), 0) / n;
+          const cx = norm.reduce((acc, p) => acc + p.x, 0) / n;
+          const cy = norm.reduce((acc, p) => acc + p.y, 0) / n;
+          const meanSpread = norm.reduce((acc, p) => acc + Math.sqrt(Math.pow(p.x - cx, 2) + Math.pow(p.y - cy, 2)), 0) / n;
           accuracy = Math.round(Math.max(0, Math.min(100, (1 - meanSpread / 12) * 100)));
         }
         return { avg, accuracy, precision, sum };
